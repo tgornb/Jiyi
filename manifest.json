@@ -1,0 +1,19 @@
+{
+"name": "จี้อี้ (JIYI) · ความทรงจำของเรา",
+"short_name": "JIYI",
+"description": "สมุดบันทึกความทรงจำส่วนตัว แบบออฟไลน์ 100%",
+"start_url": "./",
+"scope": "./",
+"display": "standalone",
+"orientation": "portrait",
+"background_color": "#FBF6F7",
+"theme_color": "#C87A88",
+"icons": [
+{
+"src": "./icon.svg",
+"sizes": "any",
+"type": "image/svg+xml",
+"purpose": "any maskable"
+}
+]
+}
