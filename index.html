@@ -3,1311 +3,447 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>จี้อี้ — สมุดภาพความทรงจำ (Jìyì)</title>
-    <!-- PWA Meta Tags -->
-    <meta name="theme-color" content="#B76E79">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="จี้อี้">
-    <meta name="description" content="จี้อี้ (Jìyì · ความทรงจำของเรา) สมุดภาพความทรงจำส่วนตัวสไตล์ Instagram ใช้งานแบบออฟไลน์ได้ 100%">
-    <!-- Embedded JY Monogram SVG Favicon & Apple Touch Icon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20192%20192%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22rg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23B76E79%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23D4959E%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22192%22%20height%3D%22192%22%20rx%3D%2244%22%20fill%3D%22url(%23rg)%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2218%22%20width%3D%22156%22%20height%3D%22156%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22rgba(255%2C255%2C255%2C0.45)%22%20stroke-width%3D%224%22%2F%3E%3Ctext%20x%3D%2296%22%20y%3D%22120%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Georgia%2C%20serif%22%20font-size%3D%2274%22%20font-weight%3D%22bold%22%20letter-spacing%3D%224%22%3EJY%3C%2Ftext%3E%3C%2Fsvg%3E">
-    <link rel="apple-touch-icon" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20192%20192%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22rg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23B76E79%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23D4959E%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22192%22%20height%3D%22192%22%20rx%3D%2244%22%20fill%3D%22url(%23rg)%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2218%22%20width%3D%22156%22%20height%3D%22156%22%20rx%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22rgba(255%2C255%2C255%2C0.45)%22%20stroke-width%3D%224%22%2F%3E%3Ctext%20x%3D%2296%22%20y%3D%22120%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Georgia%2C%20serif%22%20font-size%3D%2274%22%20font-weight%3D%22bold%22%20letter-spacing%3D%224%22%3EJY%3C%2Ftext%3E%3C%2Fsvg%3E">
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://nominatim.openstreetmap.org; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self';">
+    <title>จี้อี้ (JIYI) · ความทรงจำของเรา</title>
+    <meta name="theme-color" content="#FF2442">
     <style>
-        /* Design Tokens: Warm White & Rose-Gold Minimal Palette */
         :root {
-            --bg: #FDF8F6;
+            --red: #FF2442;
+            --red-soft: #FFF0F2;
+            --bg: #F6F6F6;
             --card: #FFFFFF;
-            --rose: #B76E79;
-            --rose-light: #D4959E;
-            --rose-soft: #F7EAE8;
-            --rose-border: #EFE0DC;
-            --text: #3D2B2E;
-            --muted: #8A6F73;
-            --danger: #C95B63;
-            --shadow: 0 4px 18px rgba(183, 110, 121, 0.08);
-            --radius: 18px;
-            --nav-height: 68px;
-            --header-height: 64px;
+            --text: #222222;
+            --muted: #888888;
+            --border: #EEEEEE;
+            --radius: 14px;
+            --nav-h: 60px;
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            -webkit-tap-highlight-color: transparent;
-        }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans Thai", "Sarabun", sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
             background: var(--bg);
             color: var(--text);
-            line-height: 1.5;
+            padding-bottom: calc(var(--nav-h) + 18px);
             min-height: 100vh;
             overflow-x: hidden;
         }
+        button, input, textarea, select { font-family: inherit; }
 
-        button, input, textarea, select {
-            font-family: inherit;
-            color: inherit;
+        /* Landing Page (2s + Fade Out) */
+        #landing-overlay {
+            position: fixed; inset: 0; z-index: 300;
+            background: linear-gradient(160deg, #FFFFFF 0%, #FFF0F2 100%);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 24px; text-align: center;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        #landing-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .landing-emblem {
+            width: 72px; height: 72px; border-radius: 22px;
+            background: linear-gradient(135deg, #FF2442, #FF5E74);
+            color: #fff; font-weight: 800; font-size: 28px;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 12px 28px rgba(255,36,66,0.28);
+            margin-bottom: 12px;
+        }
+        .landing-title { font-size: 26px; font-weight: 800; letter-spacing: 0.5px; color: var(--text); }
+        .landing-sub { font-size: 13px; color: var(--muted); margin-top: 4px; margin-bottom: 20px; }
+        .landing-track {
+            width: 180px; height: 4px; background: #FFE0E4; border-radius: 99px;
+            overflow: hidden; margin: 14px auto 10px;
+        }
+        .landing-bar { height: 100%; width: 0%; background: var(--red); border-radius: 99px; transition: width 0.1s linear; }
+        .landing-countdown { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+        .btn-skip {
+            background: #fff; border: 1px solid var(--border); color: var(--text);
+            padding: 8px 18px; border-radius: 99px; font-size: 13px; font-weight: 600; cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
         }
 
-        /* App Container (Mobile-First Centered) */
-        .app-shell {
-            max-width: 520px;
-            margin: 0 auto;
-            min-height: 100vh;
-            background: var(--bg);
-            position: relative;
-            padding-top: var(--header-height);
-            padding-bottom: calc(var(--nav-height) + 24px);
+        /* Loading Overlay */
+        #loading-overlay {
+            position: fixed; inset: 0; z-index: 250;
+            background: rgba(255,255,255,0.96);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
         }
+        #loading-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        #loading-text { margin-top: 12px; font-size: 13px; font-weight: 600; color: var(--text); }
 
-        /* Fixed Top Header */
-        .header {
-            position: fixed;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100%;
-            max-width: 520px;
-            height: var(--header-height);
-            background: rgba(253, 248, 246, 0.92);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--rose-border);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 14px;
-            z-index: 40;
+        /* Mascot Running Animations */
+        .mascot-runner { position: relative; width: 92px; height: 92px; display: flex; align-items: center; justify-content: center; }
+        .mascot-runner svg { animation: jiyiRunBounce 0.45s infinite alternate ease-in-out; transform-origin: center bottom; }
+        .mascot-shadow {
+            position: absolute; bottom: 8px; width: 46px; height: 8px; border-radius: 50%;
+            background: rgba(0,0,0,0.12); animation: jiyiShadowPulse 0.45s infinite alternate ease-in-out;
         }
+        @keyframes jiyiRunBounce { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(-9px) rotate(3deg); } }
+        @keyframes jiyiShadowPulse { from { transform: scaleX(1); opacity: 0.9; } to { transform: scaleX(0.75); opacity: 0.45; } }
 
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            min-width: 0;
+        /* Roaming Mascot */
+        #roaming-mascot-layer {
+            position: fixed; left: 0; right: 0; bottom: calc(var(--nav-h) + 2px); height: 68px;
+            pointer-events: none; z-index: 45; overflow: hidden;
         }
-
-        .brand-logo {
-            width: 38px;
-            height: 38px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, var(--rose) 0%, var(--rose-light) 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #FFFFFF;
-            font-family: Georgia, serif;
-            font-size: 14px;
-            font-weight: 700;
-            letter-spacing: 0.8px;
-            flex-shrink: 0;
-            box-shadow: 0 3px 10px rgba(183, 110, 121, 0.28);
-            border: 1.5px solid rgba(255, 255, 255, 0.45);
+        .roaming-cat {
+            position: absolute; bottom: 0; width: 58px; height: 58px;
+            pointer-events: auto; cursor: pointer;
         }
+        .roaming-cat.walk-ltr { animation: walkLtr 8.5s linear forwards; }
+        .roaming-cat.walk-rtl { animation: walkRtl 8.5s linear forwards; }
+        .roaming-cat svg { width: 100%; height: 100%; animation: jiyiRunBounce 0.42s infinite alternate ease-in-out; }
+        @keyframes walkLtr { from { transform: translateX(-70px); } to { transform: translateX(calc(100vw + 70px)); } }
+        @keyframes walkRtl { from { transform: translateX(calc(100vw + 70px)) scaleX(-1); } to { transform: translateX(-70px) scaleX(-1); } }
 
-        .brand-info {
-            min-width: 0;
+        /* Header */
+        header.topbar {
+            position: sticky; top: 0; z-index: 40;
+            background: rgba(255,255,255,0.94); backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
         }
-
-        .brand-title {
-            font-size: 17px;
-            font-weight: 700;
-            color: var(--text);
-            line-height: 1.15;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+        .brand { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+        .brand-emblem {
+            width: 30px; height: 30px; border-radius: 9px;
+            background: linear-gradient(135deg, #FF2442, #FF5E74);
+            color: #fff; font-weight: 800; font-size: 13px;
+            display: flex; align-items: center; justify-content: center;
         }
-
-        .brand-subtitle {
-            font-size: 11px;
-            color: var(--muted);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+        .brand-name { font-weight: 800; font-size: 17px; letter-spacing: 0.4px; }
+        .brand-name span { font-size: 12px; color: var(--muted); font-weight: 600; margin-left: 4px; }
+        .bell-btn {
+            position: relative; background: var(--bg); border: none; border-radius: 99px;
+            width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; font-size: 17px;
         }
-
-        .btn-install {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            background: var(--card);
-            border: 1px solid var(--rose-border);
-            color: var(--rose);
-            font-size: 12px;
-            font-weight: 600;
-            padding: 7px 12px;
-            border-radius: 999px;
-            cursor: pointer;
-            box-shadow: 0 2px 8px rgba(183, 110, 121, 0.08);
-            flex-shrink: 0;
-            transition: transform 0.15s ease, background 0.15s ease;
-        }
-
-        .btn-install:active {
-            transform: scale(0.95);
-            background: var(--rose-soft);
+        .bell-badge {
+            position: absolute; top: -3px; right: -3px;
+            background: var(--red); color: #fff; font-size: 10px; font-weight: 700;
+            min-width: 17px; height: 17px; border-radius: 99px; padding: 0 4px;
+            display: flex; align-items: center; justify-content: center;
         }
 
         /* Views */
-        .view {
-            display: none;
-            animation: fadeIn 0.22s ease;
-        }
-
-        .view.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Highlights / Stories Bar */
-        .highlights-section {
-            padding: 14px 12px 10px;
-            border-bottom: 1px solid var(--rose-border);
-            background: var(--bg);
-        }
-
-        .highlights-label {
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--muted);
-            margin-bottom: 10px;
-            padding-left: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .highlights-row {
-            display: flex;
-            gap: 12px;
-            overflow-x: auto;
-            padding-bottom: 4px;
-            scrollbar-width: none;
-        }
-
-        .highlights-row::-webkit-scrollbar {
-            display: none;
-        }
-
-        .highlight-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-            background: none;
-            border: none;
-            cursor: pointer;
-            flex-shrink: 0;
-            width: 68px;
-        }
-
-        .highlight-ring {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            padding: 2.5px;
-            background: linear-gradient(135deg, var(--rose) 0%, var(--rose-light) 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.15s ease;
-        }
-
-        .highlight-item:active .highlight-ring {
-            transform: scale(0.92);
-        }
-
-        .highlight-ring.add-ring {
-            background: var(--rose-soft);
-            border: 1.5px dashed var(--rose-light);
-        }
-
-        .highlight-inner {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            background: var(--card);
-            border: 2px solid var(--bg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-        }
-
-        .highlight-title {
-            font-size: 11px;
-            color: var(--text);
-            font-weight: 500;
-            max-width: 68px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        /* Filter Pills */
-        .filter-bar {
-            display: flex;
-            gap: 8px;
-            padding: 12px 14px;
-            overflow-x: auto;
-            scrollbar-width: none;
-        }
-
-        .filter-bar::-webkit-scrollbar {
-            display: none;
-        }
-
-        .filter-pill {
-            padding: 7px 14px;
-            border-radius: 999px;
-            font-size: 12.5px;
-            font-weight: 600;
-            border: 1px solid var(--rose-border);
-            background: var(--card);
-            color: var(--muted);
-            cursor: pointer;
-            white-space: nowrap;
-            transition: all 0.15s ease;
-        }
-
-        .filter-pill.active {
-            background: var(--rose);
-            color: #FFFFFF;
-            border-color: var(--rose);
-            box-shadow: 0 3px 10px rgba(183, 110, 121, 0.25);
-        }
-
-        /* Feed Cards */
-        .feed-list {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            padding: 4px 12px 20px;
-        }
-
-        .post-card {
-            background: var(--card);
-            border-radius: var(--radius);
-            border: 1px solid var(--rose-border);
-            box-shadow: var(--shadow);
-            overflow: hidden;
-        }
-
-        .post-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px 14px;
-        }
-
-        .post-author-wrap {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            min-width: 0;
-        }
-
-        .author-avatar {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--rose) 0%, var(--rose-light) 100%);
-            color: #FFFFFF;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-            font-weight: 700;
-            flex-shrink: 0;
-        }
-
-        .author-avatar.partner {
-            background: linear-gradient(135deg, #D4959E 0%, #E8C1C5 100%);
-            color: var(--text);
-        }
-
-        .post-meta-top {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        .author-name {
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--text);
-        }
-
-        .highlight-badge {
-            font-size: 11px;
-            background: var(--rose-soft);
-            color: var(--rose);
-            padding: 2px 7px;
-            border-radius: 999px;
-            font-weight: 600;
-        }
-
-        .post-submeta {
-            font-size: 11.5px;
-            color: var(--muted);
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .btn-icon-subtle {
-            background: none;
-            border: none;
-            color: var(--muted);
-            padding: 6px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .btn-icon-subtle:active {
-            background: var(--rose-soft);
-        }
-
-        /* Post Image & Double-Tap Heart */
-        .post-media {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 4 / 3;
-            background: var(--rose-soft);
-            overflow: hidden;
-            cursor: pointer;
-            user-select: none;
-        }
-
-        .post-media img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .heart-burst {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%) scale(0);
-            color: #FFFFFF;
-            filter: drop-shadow(0 4px 16px rgba(183, 110, 121, 0.6));
-            pointer-events: none;
-            opacity: 0;
-        }
-
-        .heart-burst.animate {
-            animation: heartPop 0.75s ease forwards;
-        }
-
-        @keyframes heartPop {
-            0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0; }
-            25% { transform: translate(-50%, -50%) scale(1.25); opacity: 1; }
-            60% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
-            100% { transform: translate(-50%, -50%) scale(1.15); opacity: 0; }
-        }
-
-        /* Post Actions & Body */
-        .post-actions {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 10px 14px 4px;
-        }
-
-        .action-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .action-btn {
-            background: none;
-            border: none;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--text);
-            padding: 4px;
-        }
-
-        .action-btn.liked {
-            color: var(--rose);
-        }
-
-        .post-date-pill {
-            font-size: 11px;
-            color: var(--muted);
-        }
-
-        .post-caption {
-            padding: 4px 14px 10px;
-            font-size: 13.5px;
-            color: var(--text);
-            white-space: pre-wrap;
-            word-break: break-word;
-        }
-
-        .post-caption strong {
-            font-weight: 700;
-            margin-right: 5px;
-        }
-
-        /* Comments Section */
-        .comments-area {
-            padding: 0 14px 12px;
-            border-top: 1px solid #F7ECE9;
-            margin-top: 4px;
-            padding-top: 8px;
-        }
-
-        .comment-list {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-            margin-bottom: 8px;
-        }
-
-        .comment-item {
-            font-size: 12.5px;
-            color: var(--text);
-            background: var(--bg);
-            padding: 6px 10px;
-            border-radius: 10px;
-            display: flex;
-            justify-content: space-between;
-            gap: 8px;
-        }
-
-        .comment-item strong {
-            color: var(--rose);
-            margin-right: 4px;
-        }
-
-        .comment-form {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
-
-        .comment-input {
-            flex: 1;
-            border: 1px solid var(--rose-border);
-            background: var(--bg);
-            border-radius: 999px;
-            padding: 7px 12px;
-            font-size: 12.5px;
-            outline: none;
-        }
-
-        .comment-input:focus {
-            border-color: var(--rose);
-            background: var(--card);
-        }
-
-        .comment-submit {
-            background: var(--rose);
-            color: #FFFFFF;
-            border: none;
-            border-radius: 999px;
-            padding: 7px 14px;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        /* Grid View */
-        .grid-controls {
-            padding: 12px 14px 4px;
-        }
-
-        .search-box {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: var(--card);
-            border: 1px solid var(--rose-border);
-            border-radius: 14px;
-            padding: 9px 12px;
-            box-shadow: 0 2px 8px rgba(183, 110, 121, 0.05);
-        }
-
-        .search-box input {
-            flex: 1;
-            border: none;
-            background: none;
-            outline: none;
-            font-size: 13.5px;
-            color: var(--text);
-        }
-
-        .grid-gallery {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 4px;
-            padding: 8px 12px 24px;
-        }
-
-        .grid-tile {
-            position: relative;
-            aspect-ratio: 1 / 1;
-            border-radius: 10px;
-            overflow: hidden;
-            background: var(--rose-soft);
-            cursor: pointer;
-            border: none;
-            padding: 0;
-        }
-
-        .grid-tile img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.2s ease;
-        }
-
-        .grid-tile:active img {
-            transform: scale(0.95);
-        }
-
-        .grid-heart-badge {
-            position: absolute;
-            top: 6px;
-            right: 6px;
-            background: rgba(61, 43, 46, 0.45);
-            color: #FFFFFF;
-            border-radius: 50%;
-            width: 22px;
-            height: 22px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 11px;
-        }
-
-        /* Throwback View */
-        .throwback-wrap {
-            padding: 20px 16px;
-            text-align: center;
-        }
-
-        .throwback-title {
-            font-size: 20px;
-            font-weight: 700;
-            color: var(--text);
-            margin-bottom: 4px;
-        }
-
-        .throwback-sub {
-            font-size: 13px;
-            color: var(--muted);
-            margin-bottom: 18px;
-        }
-
-        .throwback-card-area {
-            text-align: left;
-            margin-bottom: 20px;
-        }
-
-        .btn-primary {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            background: linear-gradient(135deg, var(--rose) 0%, var(--rose-light) 100%);
-            color: #FFFFFF;
-            border: none;
-            border-radius: 14px;
-            padding: 12px 22px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            box-shadow: 0 4px 14px rgba(183, 110, 121, 0.28);
-            transition: transform 0.15s ease;
-            width: 100%;
-        }
-
-        .btn-primary:active {
-            transform: scale(0.98);
-        }
-
-        .btn-secondary {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            background: var(--card);
-            color: var(--rose);
-            border: 1px solid var(--rose-border);
-            border-radius: 14px;
-            padding: 11px 18px;
-            font-size: 13.5px;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-            width: 100%;
-            transition: background 0.15s ease;
-        }
-
-        .btn-secondary:active {
-            background: var(--rose-soft);
-        }
-
-        .btn-danger-outline {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            background: transparent;
-            color: var(--danger);
-            border: 1px solid rgba(201, 91, 99, 0.35);
-            border-radius: 14px;
-            padding: 10px 16px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            width: 100%;
-        }
-
-        /* Space / Backup View */
-        .space-wrap {
-            padding: 16px 14px 28px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .panel-card {
-            background: var(--card);
-            border-radius: var(--radius);
-            border: 1px solid var(--rose-border);
-            box-shadow: var(--shadow);
-            padding: 16px;
-        }
-
-        .panel-title {
-            font-size: 15px;
-            font-weight: 700;
-            color: var(--text);
-            margin-bottom: 4px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .panel-desc {
-            font-size: 12.5px;
-            color: var(--muted);
-            margin-bottom: 14px;
-            line-height: 1.45;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            text-align: center;
-        }
-
-        .stat-box {
-            background: var(--bg);
-            border: 1px solid var(--rose-border);
-            border-radius: 14px;
-            padding: 12px 6px;
-        }
-
-        .stat-num {
-            font-size: 19px;
-            font-weight: 700;
-            color: var(--rose);
-        }
-
-        .stat-label {
-            font-size: 11px;
-            color: var(--muted);
-            margin-top: 2px;
-        }
-
-        .meter-track {
-            width: 100%;
-            height: 10px;
-            background: var(--rose-soft);
-            border-radius: 999px;
-            overflow: hidden;
-            margin: 10px 0 8px;
-        }
-
-        .meter-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--rose) 0%, var(--rose-light) 100%);
-            border-radius: 999px;
-            transition: width 0.3s ease;
-        }
-
-        .meter-meta {
-            display: flex;
-            justify-content: space-between;
-            font-size: 12px;
-            color: var(--muted);
-        }
-
-        .stack-btns {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        /* Empty State */
-        .empty-state {
-            text-align: center;
-            padding: 40px 20px;
-            color: var(--muted);
-        }
-
-        .empty-icon {
-            font-size: 40px;
-            margin-bottom: 10px;
-        }
+        .view { display: none; max-width: 680px; margin: 0 auto; padding: 12px; }
+        .view.active { display: block; }
+
+        /* Tabs & Chips */
+        .scroll-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+        .scroll-row::-webkit-scrollbar { display: none; }
+        .tab-btn {
+            flex-shrink: 0; border: none; background: transparent; color: var(--muted);
+            font-size: 14px; font-weight: 600; padding: 6px 10px; cursor: pointer; position: relative;
+        }
+        .tab-btn.active { color: var(--text); font-weight: 800; }
+        .tab-btn.active::after {
+            content: ''; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+            width: 18px; height: 3px; border-radius: 99px; background: var(--red);
+        }
+        .chip {
+            flex-shrink: 0; border: 1px solid var(--border); background: #fff; color: var(--text);
+            padding: 5px 12px; border-radius: 99px; font-size: 12.5px; cursor: pointer;
+        }
+        .chip.active { background: var(--red-soft); border-color: var(--red); color: var(--red); font-weight: 700; }
+
+        /* Hero Banner */
+        .hero {
+            position: relative; border-radius: 16px; overflow: hidden; height: 170px;
+            margin: 10px 0 12px; background: #222; cursor: pointer;
+        }
+        .hero img { width: 100%; height: 100%; object-fit: cover; opacity: 0.88; }
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.72), transparent 55%);
+            display: flex; flex-direction: column; justify-content: flex-end; padding: 14px; color: #fff;
+        }
+        .hero-title { font-size: 16px; font-weight: 700; line-height: 1.35; }
+        .hero-meta { font-size: 12px; opacity: 0.9; margin-top: 4px; }
+
+        /* Masonry-like Feed Grid */
+        .feed-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .card {
+            background: var(--card); border-radius: var(--radius); overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04); cursor: pointer;
+            display: flex; flex-direction: column;
+        }
+        .card-img-wrap { position: relative; aspect-ratio: 4/5; background: #EAEAEA; overflow: hidden; }
+        .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .multi-badge {
+            position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,0.55);
+            color: #fff; font-size: 11px; padding: 2px 7px; border-radius: 99px; font-weight: 600;
+        }
+        .card-body { padding: 9px 10px 10px; flex: 1; display: flex; flex-direction: column; }
+        .card-caption {
+            font-size: 13px; line-height: 1.4; font-weight: 600; color: var(--text);
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        }
+        .card-foot {
+            margin-top: auto; padding-top: 8px;
+            display: flex; align-items: center; justify-content: space-between;
+            font-size: 11.5px; color: var(--muted);
+        }
+        .like-pill { color: var(--muted); font-weight: 600; }
+        .like-pill.liked { color: var(--red); }
+
+        /* Grid / Timeline */
+        .seg-bar { display: flex; gap: 6px; background: #EBEBEB; padding: 4px; border-radius: 11px; margin-bottom: 10px; }
+        .seg-btn {
+            flex: 1; border: none; background: transparent; padding: 7px 10px; border-radius: 8px;
+            font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer;
+        }
+        .seg-btn.active { background: #fff; color: var(--text); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+        .filter-row { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+        .input {
+            width: 100%; border: 1px solid var(--border); background: #fff; border-radius: 10px;
+            padding: 9px 12px; font-size: 13.5px; color: var(--text); outline: none;
+        }
+        .input:focus { border-color: var(--red); }
+        .photo-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+        .grid-cell { position: relative; aspect-ratio: 1/1; background: #EAEAEA; border-radius: 6px; overflow: hidden; cursor: pointer; }
+        .grid-cell img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Timeline */
+        .tl-month {
+            position: sticky; top: 56px; z-index: 10; background: var(--bg);
+            padding: 8px 4px; font-size: 13px; font-weight: 800; color: var(--text);
+        }
+        .tl-list { border-left: 2px solid #E2E2E2; margin-left: 10px; padding-left: 14px; display: flex; flex-direction: column; gap: 10px; }
+        .tl-item {
+            position: relative; background: #fff; border-radius: 12px; padding: 10px;
+            display: flex; gap: 10px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .tl-item::before {
+            content: ''; position: absolute; left: -21px; top: 18px;
+            width: 10px; height: 10px; border-radius: 50%; background: var(--red); border: 2px solid #fff;
+        }
+        .tl-thumb { width: 64px; height: 64px; border-radius: 8px; object-fit: cover; flex-shrink: 0; background: #eee; }
+
+        /* Trips */
+        .trip-card {
+            background: #fff; border-radius: 14px; padding: 12px; margin-bottom: 10px;
+            display: flex; gap: 12px; align-items: center; cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+        }
+        .trip-cover { width: 72px; height: 72px; border-radius: 10px; object-fit: cover; background: #eee; flex-shrink: 0; }
+
+        /* Profile */
+        .profile-card {
+            background: #fff; border-radius: 16px; padding: 16px;
+            display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+        }
+        .avatar {
+            width: 58px; height: 58px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+            background: linear-gradient(135deg, #FF2442, #FF6B81); color: #fff;
+            display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px;
+        }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .menu-card { background: #fff; border-radius: 16px; overflow: hidden; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
+        .menu-item {
+            width: 100%; border: none; background: transparent; padding: 14px 16px;
+            display: flex; align-items: center; justify-content: space-between;
+            font-size: 14px; color: var(--text); cursor: pointer; border-bottom: 1px solid var(--border);
+        }
+        .menu-item:last-child { border-bottom: none; }
+
+        /* Buttons */
+        .btn {
+            border: none; border-radius: 10px; padding: 10px 14px; font-size: 13.5px; font-weight: 700;
+            cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        }
+        .btn-primary { background: var(--red); color: #fff; }
+        .btn-ghost { background: var(--bg); color: var(--text); }
+        .btn-danger { background: #FFE8EC; color: #C61430; }
 
         /* Bottom Navigation */
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100%;
-            max-width: 520px;
-            height: var(--nav-height);
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-top: 1px solid var(--rose-border);
-            display: flex;
-            align-items: center;
-            justify-content: space-around;
-            padding: 0 6px;
-            z-index: 40;
+        nav.bottom-nav {
+            position: fixed; bottom: 0; left: 0; right: 0; height: var(--nav-h); z-index: 50;
+            background: #fff; border-top: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: space-around;
         }
-
-        .nav-btn {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 3px;
-            background: none;
-            border: none;
-            color: var(--muted);
-            font-size: 10.5px;
-            font-weight: 600;
-            padding: 6px 2px;
-            cursor: pointer;
-            transition: color 0.15s ease;
+        .nav-item {
+            flex: 1; border: none; background: transparent; color: var(--muted);
+            font-size: 11px; font-weight: 600; display: flex; flex-direction: column;
+            align-items: center; gap: 2px; cursor: pointer; padding: 6px 0;
         }
-
-        .nav-btn.active {
-            color: var(--rose);
-        }
-
-        .nav-add-wrap {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .nav-add-btn {
-            width: 48px;
-            height: 48px;
-            border-radius: 16px;
-            background: linear-gradient(135deg, var(--rose) 0%, var(--rose-light) 100%);
-            color: #FFFFFF;
-            border: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 4px 14px rgba(183, 110, 121, 0.38);
-            transform: translateY(-6px);
-            transition: transform 0.15s ease;
-        }
-
-        .nav-add-btn:active {
-            transform: translateY(-4px) scale(0.94);
+        .nav-item.active { color: var(--red); font-weight: 800; }
+        .nav-add {
+            width: 44px; height: 34px; border-radius: 11px; background: var(--red); color: #fff;
+            font-size: 22px; font-weight: 700; display: flex; align-items: center; justify-content: center;
         }
 
         /* Modals */
         .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(61, 43, 46, 0.45);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-            display: none;
-            align-items: flex-end;
-            justify-content: center;
-            z-index: 80;
-            padding: 12px;
+            position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.48);
+            display: none; align-items: flex-end; justify-content: center;
         }
-
-        .modal-overlay.open {
-            display: flex;
-        }
-
-        @media (min-width: 540px) {
-            .modal-overlay {
-                align-items: center;
-            }
-        }
-
+        .modal-overlay.open { display: flex; }
         .modal-sheet {
-            width: 100%;
-            max-width: 480px;
-            max-height: 90vh;
-            overflow-y: auto;
-            background: var(--card);
-            border-radius: 22px;
-            border: 1px solid var(--rose-border);
-            box-shadow: 0 12px 36px rgba(61, 43, 46, 0.22);
-            padding: 18px;
-            animation: slideUp 0.2s ease;
+            width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
+            background: #fff; border-radius: 20px 20px 0 0; padding: 16px 16px 26px;
         }
-
-        @keyframes slideUp {
-            from { transform: translateY(20px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-
-        .modal-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 14px;
-        }
-
-        .modal-title {
-            font-size: 16px;
-            font-weight: 700;
-            color: var(--text);
-        }
-
+        .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+        .modal-title { font-size: 16px; font-weight: 800; }
         .modal-close {
-            background: var(--rose-soft);
-            color: var(--rose);
-            border: none;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            font-size: 16px;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            width: 30px; height: 30px; border-radius: 50%; border: none; background: var(--bg);
+            font-size: 18px; line-height: 1; cursor: pointer; color: var(--text);
         }
 
-        /* Form Elements */
-        .form-group {
-            margin-bottom: 12px;
+        /* Detail Carousel */
+        .carousel { position: relative; width: 100%; aspect-ratio: 4/4; background: #111; overflow: hidden; }
+        .carousel-track { display: flex; height: 100%; transition: transform 0.25s ease; }
+        .carousel-track img { width: 100%; height: 100%; object-fit: contain; flex-shrink: 0; }
+        .car-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            width: 32px; height: 32px; border-radius: 50%; border: none;
+            background: rgba(255,255,255,0.85); color: #111; font-size: 18px; cursor: pointer;
+        }
+        .car-prev { left: 8px; }
+        .car-next { right: 8px; }
+        .car-count {
+            position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.6);
+            color: #fff; font-size: 11px; padding: 3px 8px; border-radius: 99px;
+        }
+        .thumb-strip { display: flex; gap: 8px; overflow-x: auto; padding: 6px 0; }
+        .thumb-box { position: relative; width: 64px; height: 64px; flex-shrink: 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+        .thumb-box img { width: 100%; height: 100%; object-fit: cover; }
+        .thumb-del {
+            position: absolute; top: 2px; right: 2px; width: 18px; height: 18px;
+            border-radius: 50%; border: none; background: rgba(0,0,0,0.7); color: #fff; font-size: 11px; cursor: pointer;
         }
 
-        .form-label {
-            display: block;
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--muted);
-            margin-bottom: 5px;
+        /* Theme picker */
+        .theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
+        .theme-card {
+            border: 2px solid var(--border); border-radius: 12px; padding: 10px; cursor: pointer;
+            display: flex; align-items: center; gap: 8px; background: #fff;
         }
+        .theme-card.active { border-color: var(--red); background: var(--red-soft); }
+        .theme-swatch { width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.1); flex-shrink: 0; }
 
-        .form-control {
-            width: 100%;
-            border: 1px solid var(--rose-border);
-            background: var(--bg);
-            border-radius: 12px;
-            padding: 10px 12px;
-            font-size: 13.5px;
-            color: var(--text);
-            outline: none;
-        }
-
-        .form-control:focus {
-            border-color: var(--rose);
-            background: var(--card);
-        }
-
-        .photo-dropzone {
-            border: 2px dashed var(--rose-light);
-            background: var(--bg);
-            border-radius: 16px;
-            min-height: 150px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            cursor: pointer;
-            overflow: hidden;
-            position: relative;
-            text-align: center;
-            padding: 12px;
-        }
-
-        .photo-dropzone img {
-            width: 100%;
-            max-height: 240px;
-            object-fit: cover;
-            border-radius: 12px;
-        }
-
-        .author-toggle {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-
-        .author-option {
-            padding: 9px;
-            border-radius: 12px;
-            border: 1px solid var(--rose-border);
-            background: var(--bg);
-            color: var(--muted);
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            text-align: center;
-        }
-
-        .author-option.selected {
-            background: var(--rose-soft);
-            color: var(--rose);
-            border-color: var(--rose);
-        }
-
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-        /* Full-Screen Story Viewer */
-        .story-overlay {
-            position: fixed;
-            inset: 0;
-            background: #1C1416;
-            color: #FFFFFF;
-            z-index: 100;
-            display: none;
-            flex-direction: column;
-            max-width: 520px;
-            margin: 0 auto;
-        }
-
-        .story-overlay.open {
-            display: flex;
-        }
-
-        .story-progress-bar {
-            display: flex;
-            gap: 4px;
-            padding: 12px 12px 8px;
-        }
-
-        .story-seg {
-            flex: 1;
-            height: 3px;
-            background: rgba(255, 255, 255, 0.28);
-            border-radius: 999px;
-            overflow: hidden;
-        }
-
-        .story-seg-fill {
-            height: 100%;
-            width: 0%;
-            background: #FFFFFF;
-        }
-
-        .story-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 4px 14px 10px;
-        }
-
-        .story-meta {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 13.5px;
-            font-weight: 600;
-        }
-
-        .story-stage {
-            flex: 1;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-        .story-stage img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        .story-tap-left, .story-tap-right {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            width: 35%;
-            cursor: pointer;
-        }
-
-        .story-tap-left { left: 0; }
-        .story-tap-right { right: 0; }
-
-        .story-caption-bar {
-            padding: 16px;
-            background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
-            font-size: 13.5px;
-            line-height: 1.45;
-        }
-
-        /* Toast Notification */
-        .toast {
-            position: fixed;
-            bottom: calc(var(--nav-height) + 18px);
-            left: 50%;
-            transform: translateX(-50%) translateY(20px);
-            background: var(--text);
-            color: #FFFFFF;
-            padding: 9px 16px;
-            border-radius: 999px;
-            font-size: 12.5px;
-            font-weight: 500;
-            opacity: 0;
-            pointer-events: none;
-            transition: all 0.25s ease;
-            z-index: 120;
+        /* Toast */
+        #toast {
+            position: fixed; left: 50%; bottom: calc(var(--nav-h) + 16px); transform: translateX(-50%);
+            background: rgba(34,34,34,0.92); color: #fff; padding: 9px 16px; border-radius: 99px;
+            font-size: 13px; z-index: 400; opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
             white-space: nowrap;
-            max-width: 90vw;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            box-shadow: 0 6px 20px rgba(61, 43, 46, 0.25);
         }
-
-        .toast.show {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-
-        /* Install Guide Steps */
-        .guide-list {
-            padding-left: 18px;
-            font-size: 13px;
-            color: var(--text);
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin: 10px 0 14px;
-        }
-
-        .notice-box {
-            background: var(--rose-soft);
-            border: 1px solid var(--rose-border);
-            border-radius: 12px;
-            padding: 10px 12px;
-            font-size: 12.5px;
-            color: var(--text);
-            margin-bottom: 12px;
-        }
-
-        .emoji-choices {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-            margin-top: 6px;
-        }
-
-        .emoji-chip {
-            background: var(--bg);
-            border: 1px solid var(--rose-border);
-            border-radius: 10px;
-            padding: 5px 9px;
-            font-size: 18px;
-            cursor: pointer;
-        }
+        #toast.show { opacity: 1; }
+        .empty-state { text-align: center; padding: 34px 16px; color: var(--muted); font-size: 13.5px; }
     </style>
 </head>
 <body>
-    <div class="app-shell">
-        <!-- Fixed Header -->
-        <header class="header">
-            <div class="brand">
-                <div class="brand-logo" aria-label="JY logo">JY</div>
-                <div class="brand-info">
-                    <div class="brand-title">จี้อี้</div>
-                    <div class="brand-subtitle">Jìyì · ความทรงจำของเรา</div>
-                </div>
-            </div>
-            <button type="button" class="btn-install" id="btn-install">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span>ติดตั้ง</span>
-            </button>
-        </header>
-
-        <!-- VIEW 1: FEED -->
-        <main id="view-feed" class="view active">
-            <section class="highlights-section">
-                <div class="highlights-label">
-                    <span>ไฮไลต์ความทรงจำ</span>
-                </div>
-                <div class="highlights-row" id="highlights-row"></div>
-            </section>
-
-            <div class="filter-bar" id="feed-filters"></div>
-            <div class="feed-list" id="feed-list"></div>
-        </main>
-
-        <!-- VIEW 2: GRID -->
-        <section id="view-grid" class="view">
-            <div class="grid-controls">
-                <div class="search-box">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted)"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                    <input type="text" id="grid-search" placeholder="ค้นหาแคปชัน สถานที่ หรือไฮไลต์...">
-                </div>
-            </div>
-            <div class="filter-bar" id="grid-filters"></div>
-            <div class="grid-gallery" id="grid-gallery"></div>
-        </section>
-
-        <!-- VIEW 3: THROWBACK -->
-        <section id="view-throwback" class="view">
-            <div class="throwback-wrap">
-                <h2 class="throwback-title">ย้อนวันวาน</h2>
-                <p class="throwback-sub">สุ่มเปิดดูช่วงเวลาดีๆ ที่เราเคยเก็บไว้ด้วยกัน</p>
-                <div class="throwback-card-area" id="throwback-area"></div>
-                <button type="button" class="btn-primary" id="btn-draw-throwback">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-                    <span>สุ่มความทรงจำ</span>
-                </button>
-            </div>
-        </section>
-
-        <!-- VIEW 4: SPACE & BACKUP -->
-        <section id="view-space" class="view">
-            <div class="space-wrap">
-                <div class="panel-card">
-                    <div class="panel-title">จี้อี้ (Jìyì · ความทรงจำของเรา)</div>
-                    <p class="panel-desc">สมุดภาพส่วนตัวของคุณและคนพิเศษ เก็บข้อมูลทั้งหมดไว้ในเครื่องนี้แบบออฟไลน์ 100%</p>
-                    <div class="stats-grid">
-                        <div class="stat-box">
-                            <div class="stat-num" id="stat-posts">0</div>
-                            <div class="stat-label">ความทรงจำ</div>
-                        </div>
-                        <div class="stat-box">
-                            <div class="stat-num" id="stat-likes">0</div>
-                            <div class="stat-label">รายการโปรด</div>
-                        </div>
-                        <div class="stat-box">
-                            <div class="stat-num" id="stat-highlights">0</div>
-                            <div class="stat-label">ไฮไลต์</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="panel-card">
-                    <div class="panel-title">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color:var(--rose)"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-                        <span>พื้นที่จัดเก็บในเครื่อง (LocalStorage)</span>
-                    </div>
-                    <div class="meter-track">
-                        <div class="meter-fill" id="storage-fill" style="width: 0%;"></div>
-                    </div>
-                    <div class="meter-meta">
-                        <span id="storage-used-text">ใช้ไป 0 KB</span>
-                        <span>ขีดจำกัดโดยประมาณ ~5.0 MB</span>
-                    </div>
-                </div>
-
-                <div class="panel-card">
-                    <div class="panel-title">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color:var(--rose)"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-                        <span>สำรองข้อมูลไปยัง Google Drive</span>
-                    </div>
-                    <p class="panel-desc">ไฟล์สำรอง (.json) จะรวมรูปภาพทั้งหมด แคปชัน คอมเมนต์ และไฮไลต์ไว้ในไฟล์เดียว เพื่อนำไปเก็บใน Google Drive หรือย้ายเครื่องได้ง่าย</p>
-                    <div class="stack-btns">
-                        <button type="button" class="btn-primary" id="btn-export-backup">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                            <span>ดาวน์โหลดไฟล์สำรอง</span>
-                        </button>
-                        <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                            <span>เปิด Google Drive</span>
-                        </a>
-                        <button type="button" class="btn-secondary" id="btn-trigger-restore">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                            <span>กู้คืนจากไฟล์</span>
-                        </button>
-                        <input type="file" id="restore-file-input" accept=".json,application/json" style="display:none;">
-                    </div>
-                </div>
-
-                <div class="panel-card">
-                    <div class="panel-title">จัดการข้อมูล</div>
-                    <p class="panel-desc">ลบข้อมูลตัวอย่างที่ติดมากับแอป หรือรีเซ็ตข้อมูลทั้งหมดในเครื่องนี้</p>
-                    <div class="stack-btns">
-                        <button type="button" class="btn-secondary" id="btn-clear-samples">ลบข้อมูลตัวอย่าง</button>
-                        <button type="button" class="btn-danger-outline" id="btn-reset-all">รีเซ็ตข้อมูลทั้งหมด</button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Fixed Bottom Navigation -->
-        <nav class="bottom-nav" aria-label="เมนูหลัก">
-            <button type="button" class="nav-btn active" data-view="feed">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                <span>ฟีด</span>
-            </button>
-            <button type="button" class="nav-btn" data-view="grid">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-                <span>ตารางรูป</span>
-            </button>
-            <div class="nav-add-wrap">
-                <button type="button" class="nav-add-btn" id="btn-open-add" aria-label="เพิ่มความทรงจำ">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                </button>
-            </div>
-            <button type="button" class="nav-btn" data-view="throwback">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                <span>ย้อนวันวาน</span>
-            </button>
-            <button type="button" class="nav-btn" data-view="space">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                <span>พื้นที่เรา</span>
-            </button>
-        </nav>
+    <!-- LANDING PAGE (2s + Fade Out) -->
+    <div id="landing-overlay">
+        <div class="landing-emblem">JY</div>
+        <div class="landing-title">JIYI · จี้อี้</div>
+        <div class="landing-sub">สมุดภาพความทรงจำของเรา</div>
+        <div class="mascot-runner">
+            <div class="mascot-shadow"></div>
+            <div id="landing-mascot-slot"></div>
+        </div>
+        <div class="landing-track"><div class="landing-bar" id="landing-progress-bar"></div></div>
+        <div class="landing-countdown" id="landing-countdown">กำลังเข้าสู่แอปในอีก 2 วินาที</div>
+        <button type="button" class="btn-skip" id="btn-skip-landing">เข้าสู่แอปเลย ›</button>
     </div>
+
+    <!-- LOADING OVERLAY -->
+    <div id="loading-overlay" class="hidden">
+        <div class="mascot-runner">
+            <div class="mascot-shadow"></div>
+            <div id="loading-mascot-slot"></div>
+        </div>
+        <div id="loading-text">กำลังโหลดความทรงจำ...</div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="topbar">
+        <div class="brand" id="brand-home">
+            <div class="brand-emblem">JY</div>
+            <div class="brand-name">JIYI<span>จี้อี้</span></div>
+        </div>
+        <button type="button" class="bell-btn" id="btn-bell" title="ย้อนวันวาน">
+            🔔<span class="bell-badge" id="bell-count">0</span>
+        </button>
+    </header>
+
+    <!-- VIEW: FEED -->
+    <main class="view active" id="view-feed">
+        <div class="scroll-row" id="tabs-bar"></div>
+        <div class="scroll-row" id="cats-bar" style="margin-top:6px;align-items:center;"></div>
+        <div id="hero-slot"></div>
+        <div class="feed-grid" id="feed-list"></div>
+    </main>
+
+    <!-- VIEW: GRID / TIMELINE -->
+    <section class="view" id="view-grid">
+        <div class="seg-bar">
+            <button type="button" class="seg-btn active" id="mode-grid">ตารางรูป</button>
+            <button type="button" class="seg-btn" id="mode-timeline">Timeline</button>
+        </div>
+        <div class="filter-row">
+            <input type="search" class="input" id="search-input" placeholder="ค้นหาแคปชัน, สถานที่, #แท็ก...">
+        </div>
+        <div class="filter-row">
+            <select class="input" id="filter-month" style="flex:1;"></select>
+            <select class="input" id="filter-loc" style="flex:1;"></select>
+        </div>
+        <div id="grid-container"></div>
+    </section>
+
+    <!-- VIEW: TRIPS -->
+    <section class="view" id="view-trips">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h2 style="font-size:17px;font-weight:800;">ทริปของฉัน</h2>
+            <button type="button" class="btn btn-primary" id="btn-new-trip">+ สร้างทริป</button>
+        </div>
+        <div id="trips-list"></div>
+    </section>
+
+    <!-- VIEW: THROWBACK -->
+    <section class="view" id="view-throwback">
+        <div style="text-align:center;margin-bottom:12px;">
+            <div id="throwback-mascot" style="display:inline-block;"></div>
+            <h2 style="font-size:18px;font-weight:800;margin-top:4px;">ย้อนวันวาน</h2>
+            <p style="font-size:13px;color:var(--muted);">สุ่มหยิบความทรงจำเก่าๆ ขึ้นมาอ่านอีกครั้ง</p>
+        </div>
+        <div id="throwback-slot"></div>
+        <div style="text-align:center;margin-top:14px;">
+            <button type="button" class="btn btn-primary" id="btn-reroll">สุ่มความทรงจำอีกครั้ง</button>
+        </div>
+    </section>
+
+    <!-- VIEW: SPACE / PROFILE -->
+    <section class="view" id="view-space">
+        <div class="profile-card">
+            <div class="avatar" id="profile-avatar">JY</div>
+            <div style="flex:1;min-width:0;">
+                <div style="font-size:16px;font-weight:800;" id="profile-name">จี้อี้ (Jìyì)</div>
+                <div style="font-size:12.5px;color:var(--muted);margin-top:2px;" id="profile-bio">บันทึกทุกความทรงจำเล็กๆ ของเรา</div>
+            </div>
+            <button type="button" class="btn btn-ghost" id="btn-edit-profile">แก้ไข</button>
+        </div>
+        <div class="menu-card">
+            <button type="button" class="menu-item" id="btn-export"><span>สำรองข้อมูล (.json)</span><span>›</span></button>
+            <button type="button" class="menu-item" id="btn-import"><span>กู้คืนข้อมูล (.json)</span><span>›</span></button>
+            <input type="file" id="input-import" accept=".json,application/json" style="display:none;">
+            <button type="button" class="menu-item" id="btn-drive"><span>เปิด Google Drive สำรองไฟล์</span><span>›</span></button>
+            <button type="button" class="menu-item" id="btn-install"><span>ติดตั้งลงหน้าจอโฮม (PWA)</span><span>›</span></button>
+        </div>
+    </section>
+
+    <!-- ROAMING MASCOT LAYER -->
+    <div id="roaming-mascot-layer"></div>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+        <button type="button" class="nav-item active" data-view="view-feed"><span>🏠</span><span>หน้าแรก</span></button>
+        <button type="button" class="nav-item" data-view="view-grid"><span>🗂️</span><span>ตารางรูป</span></button>
+        <button type="button" class="nav-item" id="btn-open-add"><span class="nav-add">+</span></button>
+        <button type="button" class="nav-item" data-view="view-trips"><span>🧳</span><span>ทริป</span></button>
+        <button type="button" class="nav-item" data-view="view-space"><span>👤</span><span>ฉัน</span></button>
+    </nav>
 
     <!-- MODAL: ADD MEMORY -->
     <div class="modal-overlay" id="modal-add">
@@ -1316,1033 +452,1054 @@
                 <h3 class="modal-title">บันทึกความทรงจำใหม่</h3>
                 <button type="button" class="modal-close" data-close="modal-add">×</button>
             </div>
-            <form id="form-add-post">
-                <div class="form-group">
-                    <label class="photo-dropzone" for="input-photo" id="photo-dropzone">
-                        <span style="font-size:28px;">📷</span>
-                        <span style="font-size:13px;font-weight:600;color:var(--rose);">แตะเพื่อเลือกรูปภาพ</span>
-                        <span style="font-size:11px;color:var(--muted);">ระบบจะย่อและบีบอัดรูปอัตโนมัติ (กว้างสุด 900px)</span>
-                    </label>
-                    <input type="file" id="input-photo" accept="image/*" style="display:none;">
+            <form id="form-add" style="display:flex;flex-direction:column;gap:10px;">
+                <div>
+                    <label style="font-size:12.5px;font-weight:700;">รูปภาพ (สูงสุด 5 รูป)</label>
+                    <input type="file" id="input-photos" accept="image/*" multiple class="input" style="margin-top:4px;">
+                    <div class="thumb-strip" id="thumbs-preview"></div>
                 </div>
-                <div class="form-group">
-                    <label class="form-label">บันทึกโดย</label>
-                    <div class="author-toggle">
-                        <button type="button" class="author-option selected" data-author="ฉัน">ฉัน</button>
-                        <button type="button" class="author-option" data-author="คนพิเศษ">คนพิเศษ</button>
-                    </div>
+                <textarea class="input" id="input-caption" rows="3" maxlength="2000" placeholder="เขียนเล่าความทรงจำนี้..." required></textarea>
+                <div style="display:flex;gap:8px;">
+                    <select class="input" id="input-author" style="flex:1;">
+                        <option value="ฉัน">ฉัน</option>
+                        <option value="คนพิเศษ">คนพิเศษ</option>
+                        <option value="เพื่อน">เพื่อน</option>
+                        <option value="ครอบครัว">ครอบครัว</option>
+                    </select>
+                    <select class="input" id="input-category" style="flex:1;"></select>
                 </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label class="form-label" for="input-date">วันที่</label>
-                        <input type="date" id="input-date" class="form-control" required>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="input-highlight">ไฮไลต์</label>
-                        <select id="input-highlight" class="form-control"></select>
-                    </div>
+                <div style="display:flex;gap:8px;">
+                    <input type="date" class="input" id="input-date" style="flex:1;">
+                    <input type="text" class="input" id="input-location" maxlength="120" placeholder="สถานที่" style="flex:1.2;">
+                    <button type="button" class="btn btn-ghost" id="btn-gps" title="ดึงตำแหน่งปัจจุบัน" style="flex-shrink:0;padding:0 10px;">📍 GPS</button>
                 </div>
-                <div class="form-group">
-                    <label class="form-label" for="input-location">สถานที่</label>
-                    <input type="text" id="input-location" class="form-control" placeholder="เช่น คาเฟ่โปรด, ริมทะเล...">
-                </div>
-                <div class="form-group">
-                    <label class="form-label" for="input-caption">แคปชันความทรงจำ</label>
-                    <textarea id="input-caption" class="form-control" rows="3" placeholder="เขียนความรู้สึกหรือเรื่องราวในวันนี้..." required></textarea>
-                </div>
-                <button type="submit" class="btn-primary">บันทึกความทรงจำ</button>
+                <input type="text" class="input" id="input-tags" placeholder="แท็ก เช่น ทะเล คาเฟ่ (เว้นวรรคได้)">
+                <button type="submit" class="btn btn-primary" style="width:100%;padding:12px;">บันทึกความทรงจำ</button>
             </form>
         </div>
     </div>
 
-    <!-- MODAL: ADD HIGHLIGHT -->
-    <div class="modal-overlay" id="modal-highlight">
+    <!-- MODAL: ADD CATEGORY -->
+    <div class="modal-overlay" id="modal-category">
         <div class="modal-sheet">
             <div class="modal-header">
-                <h3 class="modal-title">เพิ่มหมวดหมู่ไฮไลต์</h3>
-                <button type="button" class="modal-close" data-close="modal-highlight">×</button>
+                <h3 class="modal-title">เพิ่มหมวดหมู่ใหม่</h3>
+                <button type="button" class="modal-close" data-close="modal-category">×</button>
             </div>
-            <form id="form-add-highlight">
-                <div class="form-group">
-                    <label class="form-label" for="input-hl-emoji">อีโมจิไอคอน</label>
-                    <input type="text" id="input-hl-emoji" class="form-control" value="✨" maxlength="4" required>
-                    <div class="emoji-choices" id="emoji-choices">
-                        <button type="button" class="emoji-chip">🌊</button>
-                        <button type="button" class="emoji-chip">☕</button>
-                        <button type="button" class="emoji-chip">🎂</button>
-                        <button type="button" class="emoji-chip">✈️</button>
-                        <button type="button" class="emoji-chip">🌸</button>
-                        <button type="button" class="emoji-chip">🎬</button>
-                        <button type="button" class="emoji-chip">🍜</button>
-                        <button type="button" class="emoji-chip">💖</button>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label class="form-label" for="input-hl-title">ชื่อไฮไลต์</label>
-                    <input type="text" id="input-hl-title" class="form-control" placeholder="เช่น ทริปเหนือ, วันครบรอบ" maxlength="16" required>
-                </div>
-                <button type="submit" class="btn-primary">สร้างไฮไลต์</button>
+            <form id="form-category" style="display:flex;gap:8px;">
+                <input type="text" class="input" id="input-new-cat" maxlength="40" placeholder="ชื่อหมวดหมู่ เช่น คาเฟ่" required>
+                <button type="submit" class="btn btn-primary">บันทึก</button>
             </form>
         </div>
     </div>
 
-    <!-- MODAL: POST DETAIL (FROM GRID) -->
+    <!-- MODAL: DETAIL -->
     <div class="modal-overlay" id="modal-detail">
-        <div class="modal-sheet" style="padding:12px;">
-            <div class="modal-header" style="padding:2px 4px 8px;">
-                <h3 class="modal-title">รายละเอียดความทรงจำ</h3>
+        <div class="modal-sheet" style="padding:0 0 22px;overflow:hidden;">
+            <div style="display:flex;justify-content:flex-end;padding:10px 12px 6px;">
                 <button type="button" class="modal-close" data-close="modal-detail">×</button>
             </div>
-            <div id="detail-content"></div>
+            <div id="detail-slot"></div>
         </div>
     </div>
 
-    <!-- MODAL: INSTALL PWA INSTRUCTIONS -->
+    <!-- MODAL: SHARE THEME -->
+    <div class="modal-overlay" id="modal-share-theme">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <h3 class="modal-title">เลือกธีมการ์ดแชร์ (5 ธีม)</h3>
+                <button type="button" class="modal-close" data-close="modal-share-theme">×</button>
+            </div>
+            <div class="theme-grid" id="share-theme-options"></div>
+            <button type="button" class="btn btn-primary" id="btn-confirm-share-card" style="width:100%;padding:12px;">สร้างและแชร์การ์ด</button>
+        </div>
+    </div>
+
+    <!-- MODAL: TRIP EDITOR -->
+    <div class="modal-overlay" id="modal-trip-edit">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <h3 class="modal-title">สร้าง / แก้ไขทริป</h3>
+                <button type="button" class="modal-close" data-close="modal-trip-edit">×</button>
+            </div>
+            <form id="form-trip" style="display:flex;flex-direction:column;gap:10px;">
+                <input type="hidden" id="trip-edit-id">
+                <input type="text" class="input" id="trip-edit-name" maxlength="80" placeholder="ชื่อทริป เช่น ทะเลบางแสน 2026" required>
+                <div style="font-size:12.5px;font-weight:700;">เลือกความทรงจำในทริปนี้</div>
+                <div id="trip-picker-list" style="max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;"></div>
+                <button type="submit" class="btn btn-primary" style="width:100%;padding:12px;">บันทึกทริป</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: TRIP DETAIL -->
+    <div class="modal-overlay" id="modal-trip-detail">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <h3 class="modal-title" id="trip-detail-title">รายละเอียดทริป</h3>
+                <button type="button" class="modal-close" data-close="modal-trip-detail">×</button>
+            </div>
+            <div id="trip-detail-slot"></div>
+        </div>
+    </div>
+
+    <!-- MODAL: EDIT PROFILE -->
+    <div class="modal-overlay" id="modal-profile">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <h3 class="modal-title">แก้ไขโปรไฟล์</h3>
+                <button type="button" class="modal-close" data-close="modal-profile">×</button>
+            </div>
+            <form id="form-profile" style="display:flex;flex-direction:column;gap:10px;">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <div class="avatar" id="edit-avatar-preview">JY</div>
+                    <div style="display:flex;gap:8px;">
+                        <label class="btn btn-ghost" style="cursor:pointer;">เปลี่ยนรูป<input type="file" id="input-avatar" accept="image/*" style="display:none;"></label>
+                        <button type="button" class="btn btn-danger" id="btn-remove-avatar">ลบรูป</button>
+                    </div>
+                </div>
+                <input type="text" class="input" id="input-profile-name" maxlength="60" placeholder="ชื่อที่แสดง" required>
+                <input type="text" class="input" id="input-profile-bio" maxlength="160" placeholder="คำโปรย / ไบโอ">
+                <button type="submit" class="btn btn-primary" style="width:100%;padding:12px;">บันทึกโปรไฟล์</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: INSTALL PWA -->
     <div class="modal-overlay" id="modal-install">
         <div class="modal-sheet">
             <div class="modal-header">
-                <h3 class="modal-title">ติดตั้งแอป จี้อี้ ลงบนเครื่อง</h3>
+                <h3 class="modal-title">ติดตั้งแอปจี้อี้ (JIYI)</h3>
                 <button type="button" class="modal-close" data-close="modal-install">×</button>
             </div>
-            <div id="install-protocol-notice"></div>
-            <p style="font-size:13px;font-weight:700;color:var(--rose);">สำหรับ iPhone / iPad (Safari)</p>
-            <ol class="guide-list">
-                <li>แตะปุ่ม <strong>แชร์ (Share)</strong> ที่แถบด้านล่างของ Safari</li>
-                <li>เลื่อนลงแล้วเลือก <strong>เพิ่มไปยังหน้าจอโฮม (Add to Home Screen)</strong></li>
-                <li>แตะ <strong>เพิ่ม (Add)</strong> เพื่อใช้งานแบบเต็มจอ</li>
-            </ol>
-            <p style="font-size:13px;font-weight:700;color:var(--rose);">สำหรับ Android (Chrome)</p>
-            <ol class="guide-list">
-                <li>แตะเมนูจุด 3 จุดมุมขวาบนของเบราว์เซอร์</li>
-                <li>เลือก <strong>ติดตั้งแอป (Install app)</strong> หรือ <strong>เพิ่มลงในหน้าจอหลัก</strong></li>
-            </ol>
-            <button type="button" class="btn-primary" data-close="modal-install">เข้าใจแล้ว</button>
-        </div>
-    </div>
-
-    <!-- MODAL: CONFIRM ACTION (NO NATIVE confirm/alert) -->
-    <div class="modal-overlay" id="modal-confirm">
-        <div class="modal-sheet">
-            <div class="modal-header">
-                <h3 class="modal-title" id="confirm-title">ยืนยันการทำรายการ</h3>
-                <button type="button" class="modal-close" data-close="modal-confirm">×</button>
-            </div>
-            <p id="confirm-message" style="font-size:13.5px;color:var(--muted);margin-bottom:16px;"></p>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-                <button type="button" class="btn-secondary" data-close="modal-confirm">ยกเลิก</button>
-                <button type="button" class="btn-primary" id="btn-confirm-yes">ยืนยัน</button>
+            <div style="font-size:13.5px;line-height:1.65;color:var(--text);">
+                <p style="margin-bottom:8px;"><strong>Android (Chrome):</strong> แตะเมนู ⋮ มุมขวาบน → เลือก <em>เพิ่มลงในหน้าจอโฮม</em></p>
+                <p><strong>iPhone / iPad (Safari):</strong> แตะปุ่มแชร์ (Share) ด้านล่าง → เลือก <em>เพิ่มไปยังหน้าจอโฮม</em></p>
             </div>
         </div>
     </div>
 
-    <!-- FULL-SCREEN STORY VIEWER -->
-    <div class="story-overlay" id="story-viewer" aria-label="ดูไฮไลต์">
-        <div class="story-progress-bar" id="story-progress-bar"></div>
-        <div class="story-top">
-            <div class="story-meta">
-                <span id="story-emoji">✨</span>
-                <span id="story-title">ไฮไลต์</span>
-                <span id="story-date" style="font-weight:400;opacity:0.75;font-size:12px;"></span>
-            </div>
-            <button type="button" id="btn-close-story" style="background:none;border:none;color:#fff;font-size:24px;cursor:pointer;padding:2px 8px;">×</button>
-        </div>
-        <div class="story-stage">
-            <img id="story-image" src="" alt="ภาพความทรงจำ">
-            <div class="story-tap-left" id="story-prev"></div>
-            <div class="story-tap-right" id="story-next"></div>
-        </div>
-        <div class="story-caption-bar" id="story-caption"></div>
-    </div>
-
-    <!-- TOAST -->
-    <div class="toast" id="toast"></div>
+    <div id="toast"></div>
 
     <script>
-        (function () {
-            'use strict';
+    (() => {
+        const STORAGE_KEY = 'jiyi_memories_v1';
+        const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
+        const TABS = ['แนะนำ', 'ของฉัน', 'คนพิเศษ', 'เพื่อน', 'ครอบครัว', 'โปรด'];
+        const VALID_AUTHORS = ['ฉัน', 'คนพิเศษ', 'เพื่อน', 'ครอบครัว'];
+        const SHARE_THEMES = [
+            { id: 'classic', name: 'Classic White', bg: '#F6F6F6', card: '#FFFFFF', border: '#EAEAEA', text: '#222222', muted: '#777777', accent: '#FF2442', tagBg: '#FFF0F2' },
+            { id: 'cinema',  name: 'Dark Cinema',   bg: '#141416', card: '#1F1F23', border: '#2E2E34', text: '#FFFFFF', muted: '#AAAAAA', accent: '#FF4757', tagBg: '#2F1D21' },
+            { id: 'sakura',  name: 'Sakura Pink',   bg: '#FFE9EF', card: '#FFF9FB', border: '#F8D0DC', text: '#4A2531', muted: '#996C7B', accent: '#E84376', tagBg: '#FFE2EB' },
+            { id: 'matcha',  name: 'Matcha Cream',  bg: '#EDF3E8', card: '#FCFDF9', border: '#D4E2C9', text: '#2E3D26', muted: '#6F8066', accent: '#5A8B46', tagBg: '#E6F0DF' },
+            { id: 'sky',     name: 'Sky Breeze',    bg: '#E8F4FC', card: '#FFFFFF', border: '#CBE4F5', text: '#1C364A', muted: '#648096', accent: '#2589D8', tagBg: '#E6F3FC' }
+        ];
 
-            const STORAGE_KEY = 'jiyi_memories_v1';
-            const MAX_STORAGE_BYTES = 5 * 1024 * 1024; // ~5 MB LocalStorage limit
-            const FILTER_OPTIONS = ['ทั้งหมด', 'ของฉัน', 'คนพิเศษ', 'รายการโปรด'];
+        function esc(str) {
+            return String(str ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+        }
 
-            // Lightweight inline SVG placeholder photos (zero external requests)
-            function makeSvgPhoto(bg1, bg2, emoji, title, subtitle) {
-                const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
-                    <defs>
-                        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="${bg1}"/>
-                            <stop offset="100%" stop-color="${bg2}"/>
-                        </linearGradient>
-                    </defs>
-                    <rect width="800" height="600" fill="url(#g)"/>
-                    <circle cx="680" cy="120" r="140" fill="rgba(255,255,255,0.22)"/>
-                    <circle cx="140" cy="490" r="170" fill="rgba(255,255,255,0.18)"/>
-                    <text x="400" y="275" text-anchor="middle" font-size="112">${emoji}</text>
-                    <text x="400" y="365" text-anchor="middle" fill="#3D2B2E" font-family="sans-serif" font-size="38" font-weight="bold">${title}</text>
-                    <text x="400" y="415" text-anchor="middle" fill="#6F565A" font-family="sans-serif" font-size="24">${subtitle}</text>
-                </svg>`;
-                return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        // VULN-02: บังคับ allowSvg = false สำหรับข้อมูลจากภายนอก (Import JSON)
+        function safeImageSrc(url, allowSvg = false) {
+            if (typeof url !== 'string') return '';
+            const t = url.trim();
+            if (/^data:image\/(jpeg|jpg|png|webp|gif);base64,/i.test(t)) return t;
+            if (allowSvg && /^data:image\/svg\+xml;charset=utf-8,/i.test(t)) return t;
+            return '';
+        }
+
+        function fmtDate(d) {
+            if (!d) return 'ไม่ระบุวันที่';
+            const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d);
+            if (!m) return d;
+            const months = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+            const yr = Number(m[1]) + 543;
+            const mo = months[Number(m[2]) - 1] || m[2];
+            return `${Number(m[3])} ${mo} ${yr}`;
+        }
+
+        function getMascotSvg(size = 84) {
+            return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M26 38 L22 18 L40 28 Z" fill="#FFFFFF" stroke="#222222" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M74 38 L78 18 L60 28 Z" fill="#FFFFFF" stroke="#222222" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M28 33 L26 23 L35 28 Z" fill="#FFB3C1"/>
+                <path d="M72 33 L74 23 L65 28 Z" fill="#FFB3C1"/>
+                <ellipse cx="50" cy="54" rx="28" ry="26" fill="#FFFFFF" stroke="#222222" stroke-width="3"/>
+                <circle cx="38" cy="48" r="3.5" fill="#222222"/>
+                <circle cx="62" cy="48" r="3.5" fill="#222222"/>
+                <ellipse cx="32" cy="56" rx="5" ry="3" fill="#FFB3C1"/>
+                <ellipse cx="68" cy="56" rx="5" ry="3" fill="#FFB3C1"/>
+                <path d="M46 55 Q50 59 54 55" stroke="#222222" stroke-width="2.5" stroke-linecap="round"/>
+                <rect x="36" y="64" width="28" height="19" rx="5" fill="#FF2442" stroke="#222222" stroke-width="2.5"/>
+                <circle cx="50" cy="73.5" r="6" fill="#FFFFFF" stroke="#222222" stroke-width="2.2"/>
+                <circle cx="50" cy="73.5" r="2.5" fill="#222222"/>
+                <circle cx="59" cy="68.5" r="1.8" fill="#FFE066"/>
+                <line x1="36" y1="78" x2="31" y2="86" stroke="#222222" stroke-width="4" stroke-linecap="round"/>
+                <line x1="64" y1="78" x2="69" y2="86" stroke="#222222" stroke-width="4" stroke-linecap="round"/>
+            </svg>`;
+        }
+
+        function makeSampleSvg(bg, fg, title, subtitle) {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750">
+                <rect width="600" height="750" fill="${bg}"/>
+                <circle cx="480" cy="140" r="120" fill="${fg}" fill-opacity="0.14"/>
+                <text x="50%" y="46%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="44" font-weight="800" fill="${fg}">${title}</text>
+                <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="22" fill="${fg}" fill-opacity="0.75">${subtitle}</text>
+            </svg>`;
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        const DEFAULT_DB = {
+            profile: { name: 'จี้อี้ (Jìyì)', bio: 'บันทึกทุกความทรงจำเล็กๆ ของเรา', avatar: '' },
+            categories: ['ทั่วไป', 'ท่องเที่ยว', 'อาหาร', 'วันสำคัญ'],
+            posts: [
+                {
+                    id: 'p1', author: 'คนพิเศษ', category: 'ท่องเที่ยว', date: '2026-12-10',
+                    location: 'บางแสน, ชลบุรี', caption: 'เย็นนี้มานั่งดูพระอาทิตย์ตกริมทะเลด้วยกัน อากาศดีมากๆ',
+                    tags: ['ทะเล', 'บางแสน'], liked: true, comments: [{ text: 'อยากไปอีกจังเลย', at: '10 ธ.ค.' }],
+                    images: [makeSampleSvg('#FFE9EC', '#FF2442', 'Bangsaen Sunset', 'ความทรงจำริมทะเล')]
+                },
+                {
+                    id: 'p2', author: 'ฉัน', category: 'อาหาร', date: '2026-12-14',
+                    location: 'คาเฟ่แถวศรีราชา', caption: 'กาแฟแก้วโปรดกับเค้กมัทฉะในวันหยุดสบายๆ',
+                    tags: ['คาเฟ่', 'ศรีราชา'], liked: false, comments: [],
+                    images: [makeSampleSvg('#EDF3E8', '#5A8B46', 'Matcha Time', 'วันพักผ่อนแสนสงบ')]
+                }
+            ],
+            trips: [
+                { id: 't1', name: 'ทริปทะเลบางแสน ธ.ค. 2026', postIds: ['p1'] }
+            ]
+        };
+
+        function loadDB() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return JSON.parse(JSON.stringify(DEFAULT_DB));
+                const sanitized = sanitizeImportedDB(JSON.parse(raw), true);
+                return sanitized || JSON.parse(JSON.stringify(DEFAULT_DB));
+            } catch {
+                return JSON.parse(JSON.stringify(DEFAULT_DB));
             }
+        }
 
-            function createDefaultData() {
-                return {
-                    highlights: [
-                        { id: 'hl_sea', emoji: '🌊', title: 'ทริปทะเล' },
-                        { id: 'hl_cafe', emoji: '☕', title: 'คาเฟ่โปรด' },
-                        { id: 'hl_special', emoji: '🎂', title: 'วันพิเศษ' }
-                    ],
-                    posts: [
-                        {
-                            id: 'sample_1',
-                            author: 'ฉัน',
-                            date: '2026-10-12',
-                            location: 'ริมทะเลบางแสน',
-                            caption: 'ลมพัดเย็นสบาย ดูพระอาทิตย์ตกด้วยกันแบบไม่ต้องรีบไปไหน แค่นี้ก็เป็นวันที่ดีที่สุดแล้ว 🌅',
-                            highlightId: 'hl_sea',
-                            image: makeSvgPhoto('#F7DDD9', '#E9B9BE', '🌊', 'Sunset by the Sea', 'ความทรงจำตัวอย่าง · ลบได้ทุกเมื่อ'),
-                            liked: true,
-                            isSample: true,
-                            comments: [
-                                { id: 'c_1', author: 'คนพิเศษ', text: 'คราวหน้าไปกินอาหารทะเลร้านเดิมอีกนะ 💕' }
-                            ]
-                        },
-                        {
-                            id: 'sample_2',
-                            author: 'คนพิเศษ',
-                            date: '2026-11-03',
-                            location: 'ร้านกาแฟมุมถนน',
-                            caption: 'ลาเต้เย็นกับเค้กสตรอว์เบอร์รีเจ้าโปรด นั่งคุยกันเพลินจนลืมเวลา ☕🍰',
-                            highlightId: 'hl_cafe',
-                            image: makeSvgPhoto('#FBE9E1', '#E6C2B5', '☕', 'Slow Coffee Afternoon', 'ความทรงจำตัวอย่าง · ลบได้ทุกเมื่อ'),
-                            liked: false,
-                            isSample: true,
-                            comments: []
-                        },
-                        {
-                            id: 'sample_3',
-                            author: 'ฉัน',
-                            date: '2026-12-01',
-                            location: 'ห้องนั่งเล่นของเรา',
-                            caption: 'เป่าเค้กเล็กๆ ด้วยกัน ไม่ต้องมีงานใหญ่โต แต่หัวใจอิ่มเอมสุดๆ 🎂✨',
-                            highlightId: 'hl_special',
-                            image: makeSvgPhoto('#F3D9DE', '#D4959E', '🎂', 'Our Special Night', 'ความทรงจำตัวอย่าง · ลบได้ทุกเมื่อ'),
-                            liked: true,
-                            isSample: true,
-                            comments: [
-                                { id: 'c_2', author: 'คนพิเศษ', text: 'ขอบคุณที่อยู่ข้างกันเสมอเลยนะ' }
-                            ]
-                        }
-                    ]
+        // VULN-02 & VULN-04: บล็อก SVG จาก Import และจำกัดขนาดข้อมูลป้องกัน Client-side DoS
+        function sanitizeImportedDB(parsed, allowInternalSvg = false) {
+            if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.posts)) return null;
+            const clampStr = (s, max) => (typeof s === 'string' ? s.trim().slice(0, max) : '');
+
+            const cleanCats = Array.isArray(parsed.categories)
+                ? [...new Set(parsed.categories.filter(c => typeof c === 'string' && c.trim()).map(c => c.trim().slice(0, 40)))].slice(0, 30)
+                : ['ทั่วไป', 'ท่องเที่ยว', 'อาหาร', 'วันสำคัญ'];
+            if (!cleanCats.length) cleanCats.push('ทั่วไป');
+
+            const cleanPosts = parsed.posts.filter(p => p && typeof p === 'object').slice(0, 500).map((p, idx) => ({
+                id: typeof p.id === 'string' && p.id ? p.id.slice(0, 64) : 'p_' + Date.now() + '_' + idx,
+                author: VALID_AUTHORS.includes(p.author) ? p.author : 'ฉัน',
+                category: typeof p.category === 'string' && p.category.trim() ? p.category.trim().slice(0, 40) : cleanCats[0],
+                date: typeof p.date === 'string' ? p.date.slice(0, 10) : '',
+                location: clampStr(p.location, 120),
+                caption: clampStr(p.caption, 2000),
+                tags: Array.isArray(p.tags)
+                    ? p.tags.filter(t => typeof t === 'string' && t.trim()).map(t => t.trim().slice(0, 30)).slice(0, 20)
+                    : [],
+                liked: Boolean(p.liked),
+                images: Array.isArray(p.images) ? p.images.map(u => safeImageSrc(u, allowInternalSvg)).filter(Boolean).slice(0, 5) : [],
+                comments: Array.isArray(p.comments)
+                    ? p.comments.filter(c => c && typeof c.text === 'string').slice(0, 200).map(c => ({
+                        text: c.text.slice(0, 500),
+                        at: String(c.at || '').slice(0, 30)
+                    }))
+                    : []
+            }));
+
+            const validIds = new Set(cleanPosts.map(p => p.id));
+            const cleanTrips = Array.isArray(parsed.trips)
+                ? parsed.trips.filter(t => t && typeof t === 'object' && typeof t.name === 'string').slice(0, 100).map((t, i) => ({
+                    id: typeof t.id === 'string' && t.id ? t.id.slice(0, 64) : 't_' + i,
+                    name: clampStr(t.name, 80) || 'ทริปไม่มีชื่อ',
+                    postIds: Array.isArray(t.postIds) ? t.postIds.filter(id => validIds.has(id)).slice(0, 200) : []
+                }))
+                : [];
+
+            const pr = parsed.profile && typeof parsed.profile === 'object' ? parsed.profile : {};
+            const cleanProfile = {
+                name: clampStr(pr.name, 60) || 'จี้อี้ (Jìyì)',
+                bio: clampStr(pr.bio, 160),
+                avatar: safeImageSrc(pr.avatar || '', false)
+            };
+            return { profile: cleanProfile, categories: cleanCats, posts: cleanPosts, trips: cleanTrips };
+        }
+
+        function saveDB() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }
+            catch { toast('พื้นที่เก็บข้อมูลในเครื่องใกล้เต็ม'); }
+        }
+
+        let db = loadDB();
+        let activeTab = 'แนะนำ';
+        let activeCat = 'ทั้งหมด';
+        let gridMode = 'grid';
+        let uploadedPhotos = [];
+        let draftAvatar = '';
+        let detailPostId = null;
+        let detailSlide = 0;
+        let selectedShareThemeId = 'classic';
+        let lastThrowbackId = null;
+        let deferredPrompt = null;
+        const BELL_SEEN_KEY = 'jiyi_bell_seen_count';
+        let bellSeenCount = Number(localStorage.getItem(BELL_SEEN_KEY) || 0);
+
+        function updateBellBadge() {
+            const badge = $('bell-count');
+            if (!badge) return;
+            const unread = Math.max(0, db.posts.length - bellSeenCount);
+            if (unread > 0) {
+                badge.textContent = unread;
+                badge.style.display = 'flex';
+            } else {
+                badge.textContent = '0';
+                badge.style.display = 'none';
+            }
+        }
+
+        const $ = id => document.getElementById(id);
+        let toastTimer = null;
+        function toast(msg) {
+            const el = $('toast');
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+        }
+
+        function showLoading(msg = 'กำลังโหลดความทรงจำ...') {
+            $('loading-text').textContent = msg;
+            $('loading-overlay').classList.remove('hidden');
+        }
+        function hideLoading(delay = 0) {
+            setTimeout(() => $('loading-overlay').classList.add('hidden'), delay);
+        }
+        function openModal(id) { $(id)?.classList.add('open'); }
+        function closeModal(id) { $(id)?.classList.remove('open'); }
+
+        function switchView(viewId) {
+            document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === viewId));
+            document.querySelectorAll('.nav-item[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === viewId));
+            if (viewId === 'view-grid') renderGridOrTimeline();
+            if (viewId === 'view-trips') renderTrips();
+            if (viewId === 'view-throwback') renderThrowback(false);
+            if (viewId === 'view-space') renderProfile();
+        }
+
+        function getFiltered(forGrid = false) {
+            let list = [...db.posts].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+            if (!forGrid) {
+                if (activeTab === 'โปรด') list = list.filter(p => p.liked);
+                else if (activeTab !== 'แนะนำ') list = list.filter(p => p.author === activeTab);
+                if (activeCat !== 'ทั้งหมด') list = list.filter(p => p.category === activeCat);
+            } else {
+                const q = ($('search-input')?.value || '').trim().toLowerCase().replace(/^#/, '');
+                const mo = $('filter-month')?.value || '';
+                const loc = $('filter-loc')?.value || '';
+                if (q) list = list.filter(p =>
+                    (p.caption || '').toLowerCase().includes(q) ||
+                    (p.location || '').toLowerCase().includes(q) ||
+                    (p.tags || []).some(t => t.toLowerCase().includes(q))
+                );
+                if (mo) list = list.filter(p => (p.date || '').startsWith(mo));
+                if (loc) list = list.filter(p => (p.location || '') === loc);
+            }
+            return list;
+        }
+
+        function renderTabs() {
+            $('tabs-bar').innerHTML = TABS.map(t =>
+                `<button type="button" class="tab-btn ${activeTab === t ? 'active' : ''}" data-tab="${esc(t)}">${esc(t)}</button>`
+            ).join('');
+            $('tabs-bar').querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
+                activeTab = b.dataset.tab; renderTabs(); renderHero(); renderFeed();
+            });
+        }
+
+        function renderCategories() {
+            const items = ['ทั้งหมด', ...db.categories];
+            $('cats-bar').innerHTML = items.map(c =>
+                `<button type="button" class="chip ${activeCat === c ? 'active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`
+            ).join('') + `<button type="button" class="chip" id="btn-add-cat">+ หมวดหมู่</button>`;
+            $('cats-bar').querySelectorAll('[data-cat]').forEach(b => b.onclick = () => {
+                activeCat = b.dataset.cat; renderCategories(); renderHero(); renderFeed();
+            });
+            $('btn-add-cat').onclick = () => openModal('modal-category');
+            $('input-category').innerHTML = db.categories.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+        }
+
+        function renderHero() {
+            const list = getFiltered(false);
+            if (!list.length) { $('hero-slot').innerHTML = ''; return; }
+            const p = list[0];
+            const img = esc(safeImageSrc((p.images || [])[0] || '', true));
+            $('hero-slot').innerHTML = `
+                <div class="hero" data-open="${esc(p.id)}">
+                    ${img ? `<img src="${img}" alt="">` : ''}
+                    <div class="hero-overlay">
+                        <div class="hero-title">${esc(p.caption || 'ความทรงจำล่าสุด')}</div>
+                        <div class="hero-meta">${esc(fmtDate(p.date))}${p.location ? ' · 📍 ' + esc(p.location) : ''}</div>
+                    </div>
+                </div>`;
+            $('hero-slot').querySelector('[data-open]').onclick = () => openDetail(p.id);
+        }
+
+        function renderFeed() {
+            const list = getFiltered(false);
+            if (!list.length) {
+                $('feed-list').innerHTML = `<div class="empty-state" style="grid-column:1/-1;">${getMascotSvg(92)}<p style="margin-top:8px;">ยังไม่มีความทรงจำในหมวดนี้</p></div>`;
+                return;
+            }
+            $('feed-list').innerHTML = list.map(p => {
+                const imgs = p.images || [];
+                const src = esc(safeImageSrc(imgs[0] || '', true));
+                return `<article class="card" data-open="${esc(p.id)}">
+                    <div class="card-img-wrap">
+                        ${src ? `<img src="${src}" loading="lazy" alt="">` : ''}
+                        ${imgs.length > 1 ? `<span class="multi-badge">1/${imgs.length}</span>` : ''}
+                    </div>
+                    <div class="card-body">
+                        <div class="card-caption">${esc(p.caption)}</div>
+                        <div class="card-foot">
+                            <span>${esc(p.author)} · ${esc(fmtDate(p.date))}</span>
+                            <span class="like-pill ${p.liked ? 'liked' : ''}">${p.liked ? '❤️' : '🤍'}</span>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+            $('feed-list').querySelectorAll('[data-open]').forEach(el => el.onclick = () => openDetail(el.dataset.open));
+        }
+
+        function populateGridFilters() {
+            const months = [...new Set(db.posts.map(p => (p.date || '').slice(0, 7)).filter(Boolean))].sort().reverse();
+            const locs = [...new Set(db.posts.map(p => p.location).filter(Boolean))].sort();
+            const curM = $('filter-month').value;
+            const curL = $('filter-loc').value;
+            $('filter-month').innerHTML = `<option value="">ทุกเดือน</option>` + months.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
+            $('filter-loc').innerHTML = `<option value="">ทุกสถานที่</option>` + locs.map(l => `<option value="${esc(l)}">${esc(l)}</option>`).join('');
+            $('filter-month').value = months.includes(curM) ? curM : '';
+            $('filter-loc').value = locs.includes(curL) ? curL : '';
+        }
+
+        function renderGridOrTimeline() {
+            populateGridFilters();
+            const list = getFiltered(true);
+            const box = $('grid-container');
+            if (!list.length) {
+                box.innerHTML = `<div class="empty-state">${getMascotSvg(82)}<p style="margin-top:8px;">ไม่พบความทรงจำที่ตรงกับเงื่อนไข</p></div>`;
+                return;
+            }
+            if (gridMode === 'grid') {
+                box.innerHTML = `<div class="photo-grid-3">` + list.map(p => {
+                    const src = esc(safeImageSrc((p.images || [])[0] || '', true));
+                    return `<div class="grid-cell" data-open="${esc(p.id)}">${src ? `<img src="${src}" loading="lazy" alt="">` : ''}</div>`;
+                }).join('') + `</div>`;
+            } else {
+                const groups = {};
+                list.forEach(p => {
+                    const k = (p.date || '').slice(0, 7) || 'ไม่ระบุวันที่';
+                    (groups[k] = groups[k] || []).push(p);
+                });
+                box.innerHTML = Object.keys(groups).sort().reverse().map(k => `
+                    <div class="tl-month">${esc(k)} · ${groups[k].length} ความทรงจำ</div>
+                    <div class="tl-list">${groups[k].map(p => {
+                        const src = esc(safeImageSrc((p.images || [])[0] || '', true));
+                        return `<div class="tl-item" data-open="${esc(p.id)}">
+                            ${src ? `<img class="tl-thumb" src="${src}" loading="lazy" alt="">` : `<div class="tl-thumb"></div>`}
+                            <div style="min-width:0;flex:1;">
+                                <div style="font-size:12px;color:var(--red);font-weight:700;">${esc(fmtDate(p.date))}</div>
+                                <div style="font-size:13.5px;font-weight:700;margin-top:2px;">${esc(p.caption)}</div>
+                                ${p.location ? `<div style="font-size:11.5px;color:var(--muted);margin-top:3px;">📍 ${esc(p.location)}</div>` : ''}
+                            </div>
+                        </div>`;
+                    }).join('')}</div>`).join('');
+            }
+            box.querySelectorAll('[data-open]').forEach(el => el.onclick = () => openDetail(el.dataset.open));
+        }
+
+        function renderTrips() {
+            const box = $('trips-list');
+            if (!db.trips.length) {
+                box.innerHTML = `<div class="empty-state">${getMascotSvg(84)}<p style="margin-top:8px;">ยังไม่มีทริป กดสร้างทริปแรกกันเลย</p></div>`;
+                return;
+            }
+            box.innerHTML = db.trips.map(t => {
+                const tPosts = db.posts.filter(p => t.postIds.includes(p.id));
+                const cover = esc(safeImageSrc(((tPosts[0] || {}).images || [])[0] || '', true));
+                return `<div class="trip-card" data-trip="${esc(t.id)}">
+                    ${cover ? `<img class="trip-cover" src="${cover}" alt="">` : `<div class="trip-cover"></div>`}
+                    <div style="flex:1;min-width:0;">
+                        <div style="font-size:15px;font-weight:800;">${esc(t.name)}</div>
+                        <div style="font-size:12.5px;color:var(--muted);margin-top:3px;">${tPosts.length} ความทรงจำ</div>
+                    </div>
+                    <span style="color:var(--muted);font-size:18px;">›</span>
+                </div>`;
+            }).join('');
+            box.querySelectorAll('[data-trip]').forEach(el => el.onclick = () => openTripDetail(el.dataset.trip));
+        }
+
+        function openTripEditor(trip = null) {
+            $('trip-edit-id').value = trip ? trip.id : '';
+            $('trip-edit-name').value = trip ? trip.name : '';
+            const selected = new Set(trip ? trip.postIds : []);
+            $('trip-picker-list').innerHTML = db.posts.map(p => `
+                <label style="display:flex;align-items:center;gap:8px;padding:8px;background:var(--bg);border-radius:10px;font-size:13px;">
+                    <input type="checkbox" value="${esc(p.id)}" ${selected.has(p.id) ? 'checked' : ''}>
+                    <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(fmtDate(p.date))} · ${esc(p.caption)}</span>
+                </label>`).join('');
+            openModal('modal-trip-edit');
+        }
+
+        function openTripDetail(id) {
+            const t = db.trips.find(x => x.id === id);
+            if (!t) return;
+            $('trip-detail-title').textContent = t.name;
+            const tPosts = db.posts.filter(p => t.postIds.includes(p.id));
+            $('trip-detail-slot').innerHTML = `
+                <div style="display:flex;gap:8px;margin-bottom:12px;">
+                    <button type="button" class="btn btn-ghost" id="btn-edit-trip" style="flex:1;">แก้ไขทริป</button>
+                    <button type="button" class="btn btn-danger" id="btn-del-trip" style="flex:1;">ลบทริป</button>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                    ${tPosts.map(p => `<div class="tl-item" data-open="${esc(p.id)}">
+                        ${(p.images || [])[0] ? `<img class="tl-thumb" src="${esc(safeImageSrc(p.images[0], true))}" alt="">` : ''}
+                        <div>
+                            <div style="font-size:12px;color:var(--red);font-weight:700;">${esc(fmtDate(p.date))}</div>
+                            <div style="font-size:13.5px;font-weight:700;">${esc(p.caption)}</div>
+                        </div>
+                    </div>`).join('') || '<div class="empty-state">ยังไม่มีความทรงจำในทริปนี้</div>'}
+                </div>`;
+            $('btn-edit-trip').onclick = () => { closeModal('modal-trip-detail'); openTripEditor(t); };
+            $('btn-del-trip').onclick = () => {
+                if (!confirm('ยืนยันลบทริปนี้? (ความทรงจำต้นฉบับจะไม่ถูกลบ)')) return;
+                db.trips = db.trips.filter(x => x.id !== id);
+                saveDB(); closeModal('modal-trip-detail'); renderTrips(); toast('ลบทริปแล้ว');
+            };
+            $('trip-detail-slot').querySelectorAll('[data-open]').forEach(el => el.onclick = () => {
+                closeModal('modal-trip-detail'); openDetail(el.dataset.open);
+            });
+            openModal('modal-trip-detail');
+        }
+
+        function openDetail(id) {
+            const p = db.posts.find(x => x.id === id);
+            if (!p) return;
+            detailPostId = id;
+            detailSlide = 0;
+            const imgs = (p.images || []).map(u => safeImageSrc(u, true)).filter(Boolean);
+            $('detail-slot').innerHTML = `
+                ${imgs.length ? `<div class="carousel">
+                    <div class="carousel-track" id="car-track">${imgs.map(u => `<img src="${esc(u)}" alt="">`).join('')}</div>
+                    ${imgs.length > 1 ? `
+                        <button type="button" class="car-btn car-prev" id="car-prev">‹</button>
+                        <button type="button" class="car-btn car-next" id="car-next">›</button>
+                        <span class="car-count" id="car-count">1/${imgs.length}</span>` : ''}
+                </div>` : ''}
+                <div style="padding:14px 16px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);">
+                        <span>${esc(p.author)} · ${esc(fmtDate(p.date))}</span>
+                        <span>${esc(p.category)}</span>
+                    </div>
+                    <p style="font-size:14.5px;line-height:1.55;margin:10px 0;">${esc(p.caption)}</p>
+                    ${p.location ? `<div style="font-size:12.5px;color:var(--muted);margin-bottom:6px;">📍 ${esc(p.location)}</div>` : ''}
+                    ${(p.tags || []).length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">${p.tags.map(t => `<span style="font-size:12px;color:var(--red);background:var(--red-soft);padding:3px 8px;border-radius:99px;">#${esc(t)}</span>`).join('')}</div>` : ''}
+                    <div style="display:flex;gap:8px;margin-bottom:14px;">
+                        <button type="button" class="btn btn-ghost" id="btn-detail-like" style="flex:1;">${p.liked ? '❤️ ถูกใจแล้ว' : '🤍 ถูกใจ'}</button>
+                        <button type="button" class="btn btn-primary" id="btn-detail-share" style="flex:1.2;">แชร์การ์ด</button>
+                        <button type="button" class="btn btn-danger" id="btn-detail-del">ลบ</button>
+                    </div>
+                    <div style="border-top:1px solid var(--border);padding-top:12px;">
+                        <div style="font-size:13px;font-weight:700;margin-bottom:8px;">คอมเมนต์ (${(p.comments || []).length})</div>
+                        <div id="detail-comments" style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;">
+                            ${(p.comments || []).map(c => `<div style="background:var(--bg);padding:8px 10px;border-radius:10px;font-size:13px;">${esc(c.text)}</div>`).join('')}
+                        </div>
+                        <form id="form-comment" style="display:flex;gap:8px;">
+                            <input type="text" class="input" id="input-comment" maxlength="500" placeholder="เขียนคอมเมนต์..." required>
+                            <button type="submit" class="btn btn-primary">ส่ง</button>
+                        </form>
+                    </div>
+                </div>`;
+
+            if (imgs.length > 1) {
+                const updateSlide = () => {
+                    $('car-track').style.transform = `translateX(-${detailSlide * 100}%)`;
+                    $('car-count').textContent = `${detailSlide + 1}/${imgs.length}`;
                 };
+                $('car-prev').onclick = () => { detailSlide = (detailSlide - 1 + imgs.length) % imgs.length; updateSlide(); };
+                $('car-next').onclick = () => { detailSlide = (detailSlide + 1) % imgs.length; updateSlide(); };
             }
+            $('btn-detail-like').onclick = () => {
+                p.liked = !p.liked; saveDB(); renderAll(); openDetail(id);
+            };
+            $('btn-detail-share').onclick = () => openShareThemeModal();
+            $('btn-detail-del').onclick = () => {
+                if (!confirm('ยืนยันลบความทรงจำนี้?')) return;
+                db.posts = db.posts.filter(x => x.id !== id);
+                db.trips.forEach(t => t.postIds = t.postIds.filter(pid => pid !== id));
+                saveDB(); closeModal('modal-detail'); renderAll(); toast('ลบความทรงจำแล้ว');
+            };
+            $('form-comment').onsubmit = e => {
+                e.preventDefault();
+                const txt = $('input-comment').value.trim().slice(0, 500);
+                if (!txt) return;
+                (p.comments = p.comments || []).push({ text: txt, at: fmtDate(new Date().toISOString().slice(0,10)) });
+                saveDB(); openDetail(id);
+            };
+            openModal('modal-detail');
+        }
 
-            // App State
-            let db = loadData();
-            let activeView = 'feed';
-            let activeFilter = 'ทั้งหมด';
-            let searchQuery = '';
-            let selectedAuthor = 'ฉัน';
-            let compressedImageData = '';
-            let lastThrowbackId = null;
-            let deferredPrompt = null;
-            let confirmCallback = null;
+        function renderShareThemeOptions() {
+            $('share-theme-options').innerHTML = SHARE_THEMES.map(th => `
+                <div class="theme-card ${selectedShareThemeId === th.id ? 'active' : ''}" data-theme="${th.id}">
+                    <div class="theme-swatch" style="background:linear-gradient(135deg, ${th.bg} 50%, ${th.accent} 50%);"></div>
+                    <div style="font-size:12.5px;font-weight:700;">${esc(th.name)}</div>
+                </div>`).join('');
+            $('share-theme-options').querySelectorAll('[data-theme]').forEach(el => el.onclick = () => {
+                selectedShareThemeId = el.dataset.theme; renderShareThemeOptions();
+            });
+        }
 
-            // Story viewer state
-            let storyPosts = [];
-            let storyIndex = 0;
-            let storyTimer = null;
+        function openShareThemeModal() {
+            renderShareThemeOptions();
+            openModal('modal-share-theme');
+        }
 
-            function loadData() {
-                try {
-                    const raw = localStorage.getItem(STORAGE_KEY);
-                    if (raw) {
-                        const parsed = JSON.parse(raw);
-                        if (parsed && Array.isArray(parsed.posts) && Array.isArray(parsed.highlights)) {
-                            return parsed;
-                        }
-                    }
-                } catch (err) {
-                    console.warn('Could not read LocalStorage:', err);
+        async function shareMemoryAsCard(id, themeId) {
+            const p = db.posts.find(x => x.id === id);
+            if (!p) return;
+            const th = SHARE_THEMES.find(x => x.id === themeId) || SHARE_THEMES[0];
+            try {
+                const canvas = document.createElement('canvas');
+                canvas.width = 1080; canvas.height = 1350;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = th.bg; ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = th.card; ctx.fillRect(60, 60, 960, 1230);
+                ctx.strokeStyle = th.border; ctx.lineWidth = 4; ctx.strokeRect(60, 60, 960, 1230);
+
+                const imgSrc = safeImageSrc((p.images || [])[0] || '', true);
+                if (imgSrc) {
+                    const img = await new Promise((res, rej) => {
+                        const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = imgSrc;
+                    });
+                    ctx.drawImage(img, 100, 100, 880, 720);
                 }
-                const initial = createDefaultData();
-                saveData(initial);
-                return initial;
-            }
+                ctx.fillStyle = th.accent; ctx.font = 'bold 34px sans-serif';
+                ctx.fillText(fmtDate(p.date) + (p.location ? ' · ' + p.location : ''), 100, 890);
+                ctx.fillStyle = th.text; ctx.font = 'bold 42px sans-serif';
+                ctx.fillText((p.caption || '').slice(0, 32), 100, 970);
+                ctx.fillStyle = th.muted; ctx.font = '32px sans-serif';
+                ctx.fillText('ผู้บันทึก: ' + p.author + '  ' + (p.tags || []).map(t => '#' + t).join(' '), 100, 1050);
+                ctx.fillStyle = th.accent; ctx.font = 'bold 30px sans-serif';
+                ctx.fillText('JY · JIYI จี้อี้', 100, 1220);
 
-            function saveData(data) {
-                try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(data || db));
-                    return true;
-                } catch (err) {
-                    showToast('พื้นที่เครื่องไม่เพียงพอ กรุณาสำรองและลบรูปเก่าออกบางส่วน');
-                    return false;
-                }
-            }
-
-            function escapeHTML(str) {
-                return String(str || '')
-                    .replace(/&/g, '&amp;')
-                    .replace(/</g, '&lt;')
-                    .replace(/>/g, '&gt;')
-                    .replace(/"/g, '&quot;')
-                    .replace(/'/g, '&#39;');
-            }
-
-            function formatThaiDate(dateStr) {
-                if (!dateStr) return '';
-                try {
-                    const parts = dateStr.split('-');
-                    if (parts.length !== 3) return dateStr;
-                    const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
-                    const y = parseInt(parts[0], 10) + 543;
-                    const m = months[parseInt(parts[1], 10) - 1] || parts[1];
-                    const d = parseInt(parts[2], 10);
-                    return `${d} ${m} ${y}`;
-                } catch (e) {
-                    return dateStr;
-                }
-            }
-
-            function getHighlightById(id) {
-                return db.highlights.find(h => h.id === id) || null;
-            }
-
-            function showToast(msg) {
-                const el = document.getElementById('toast');
-                el.textContent = msg;
-                el.classList.add('show');
-                clearTimeout(el._timer);
-                el._timer = setTimeout(() => el.classList.remove('show'), 2600);
-            }
-
-            function openModal(id) {
-                document.getElementById(id).classList.add('open');
-            }
-
-            function closeModal(id) {
-                document.getElementById(id).classList.remove('open');
-            }
-
-            function askConfirm(title, message, onYes) {
-                document.getElementById('confirm-title').textContent = title;
-                document.getElementById('confirm-message').textContent = message;
-                confirmCallback = onYes;
-                openModal('modal-confirm');
-            }
-
-            // PWA Manifest & Safe Service Worker Registration
-            function setupPWA() {
-                const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
-                    <defs>
-                        <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#B76E79"/>
-                            <stop offset="100%" stop-color="#D4959E"/>
-                        </linearGradient>
-                    </defs>
-                    <rect width="192" height="192" rx="44" fill="url(#rg)"/>
-                    <rect x="18" y="18" width="156" height="156" rx="34" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="4"/>
-                    <text x="96" y="120" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="74" font-weight="bold" letter-spacing="4">JY</text>
-                </svg>`;
-                const iconUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
-
-                // Dynamic Web App Manifest via Blob URL
-                try {
-                    const manifest = {
-                        name: 'จี้อี้ — สมุดภาพความทรงจำ',
-                        short_name: 'จี้อี้',
-                        description: 'จี้อี้ (Jìyì · ความทรงจำของเรา) สมุดภาพความทรงจำส่วนตัว',
-                        start_url: '.',
-                        display: 'standalone',
-                        theme_color: '#B76E79',
-                        background_color: '#FDF8F6',
-                        icons: [
-                            { src: iconUri, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
-                            { src: iconUri, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
-                        ]
-                    };
-                    const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-                    const link = document.createElement('link');
-                    link.rel = 'manifest';
-                    link.href = URL.createObjectURL(blob);
-                    document.head.appendChild(link);
-                } catch (err) {
-                    console.warn('Manifest setup skipped:', err);
-                }
-
-                // Inline Service Worker via Blob URL (only on http/https to avoid errors on file:// or content://)
-                const isHttp = location.protocol === 'https:' || location.protocol === 'http:';
-                if ('serviceWorker' in navigator && isHttp) {
-                    try {
-                        const swCode = `
-                            const CACHE_NAME = 'jiyi-pwa-v1';
-                            self.addEventListener('install', (e) => {
-                                self.skipWaiting();
-                            });
-                            self.addEventListener('activate', (e) => {
-                                e.waitUntil(self.clients.claim());
-                            });
-                            self.addEventListener('fetch', (e) => {
-                                e.respondWith(
-                                    caches.match(e.request).then((res) => res || fetch(e.request).catch(() => caches.match('/')))
-                                );
-                            });
-                        `;
-                        const swBlob = new Blob([swCode], { type: 'text/javascript' });
-                        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-                    } catch (err) {
-                        // Safe silent fallback
-                    }
-                }
-
-                window.addEventListener('beforeinstallprompt', (e) => {
-                    e.preventDefault();
-                    deferredPrompt = e;
-                });
-
-                document.getElementById('btn-install').addEventListener('click', async () => {
-                    if (deferredPrompt) {
-                        deferredPrompt.prompt();
-                        try {
-                            await deferredPrompt.userChoice;
-                        } catch (err) {}
-                        deferredPrompt = null;
-                        return;
-                    }
-                    const notice = document.getElementById('install-protocol-notice');
-                    if (location.protocol !== 'https:' && location.hostname !== 'localhost') {
-                        notice.innerHTML = `<div class="notice-box"><strong>หมายเหตุ:</strong> ขณะนี้เปิดไฟล์ผ่าน <code>${escapeHTML(location.protocol)}</code> ซึ่งเบราว์เซอร์จะไม่อนุญาตให้กดติดตั้ง PWA โดยตรง กรุณานำไฟล์ <code>index.html</code> ไปวางบนโฮสต์ฟรีที่เป็น <strong>HTTPS</strong> (เช่น Netlify Drop หรือ GitHub Pages) เพื่อติดตั้งลงหน้าจอโฮมครับ</div>`;
+                canvas.toBlob(async blob => {
+                    if (!blob) return;
+                    const file = new File([blob], `JIYI-${p.id}.png`, { type: 'image/png' });
+                    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                        await navigator.share({ files: [file], title: 'JIYI Memory' });
                     } else {
-                        notice.innerHTML = '';
+                        // VULN-06: คืนหน่วยความจำ ObjectURL หลังดาวน์โหลดเสร็จ
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url; a.download = file.name; a.click();
+                        setTimeout(() => URL.revokeObjectURL(url), 1000);
+                        toast('ดาวน์โหลดการ์ดรูปภาพแล้ว');
                     }
-                    openModal('modal-install');
-                });
+                    closeModal('modal-share-theme');
+                }, 'image/png');
+            } catch (err) {
+                console.error(err);
+                toast('ไม่สามารถสร้างการ์ดได้');
             }
+        }
 
-            // Filtering logic
-            function getFilteredPosts(includeSearch) {
-                return db.posts
-                    .slice()
-                    .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
-                    .filter(post => {
-                        if (activeFilter === 'ของฉัน' && post.author !== 'ฉัน') return false;
-                        if (activeFilter === 'คนพิเศษ' && post.author !== 'คนพิเศษ') return false;
-                        if (activeFilter === 'รายการโปรด' && !post.liked) return false;
-                        if (includeSearch && searchQuery.trim()) {
-                            const q = searchQuery.trim().toLowerCase();
-                            const hl = getHighlightById(post.highlightId);
-                            const hay = `${post.caption} ${post.location} ${post.author} ${hl ? hl.title : ''}`.toLowerCase();
-                            if (!hay.includes(q)) return false;
-                        }
-                        return true;
-                    });
+        function renderThrowback(reroll = false) {
+            if (!db.posts.length) {
+                $('throwback-slot').innerHTML = `<div class="empty-state">ยังไม่มีความทรงจำ</div>`; return;
             }
-
-            // Render Highlights Bar
-            function renderHighlights() {
-                const row = document.getElementById('highlights-row');
-                let html = db.highlights.map(hl => `
-                    <button type="button" class="highlight-item" data-hl-id="${escapeHTML(hl.id)}">
-                        <div class="highlight-ring">
-                            <div class="highlight-inner">${escapeHTML(hl.emoji)}</div>
-                        </div>
-                        <span class="highlight-title">${escapeHTML(hl.title)}</span>
-                    </button>
-                `).join('');
-
-                html += `
-                    <button type="button" class="highlight-item" id="btn-add-hl-tile">
-                        <div class="highlight-ring add-ring">
-                            <div class="highlight-inner" style="color:var(--rose);font-size:22px;font-weight:700;">+</div>
-                        </div>
-                        <span class="highlight-title">เพิ่มหมวด</span>
-                    </button>
-                `;
-                row.innerHTML = html;
-
-                // Populate select inside Add Memory modal
-                const select = document.getElementById('input-highlight');
-                select.innerHTML = `<option value="">ไม่ระบุหมวด</option>` +
-                    db.highlights.map(hl => `<option value="${escapeHTML(hl.id)}">${escapeHTML(hl.emoji)} ${escapeHTML(hl.title)}</option>`).join('');
-
-                // Attach events
-                row.querySelectorAll('[data-hl-id]').forEach(btn => {
-                    btn.addEventListener('click', () => openStory(btn.getAttribute('data-hl-id')));
-                });
-                const addBtn = document.getElementById('btn-add-hl-tile');
-                if (addBtn) addBtn.addEventListener('click', () => openModal('modal-highlight'));
-            }
-
-            // Render Filter Pills
-            function renderFilters() {
-                const html = FILTER_OPTIONS.map(opt => `
-                    <button type="button" class="filter-pill ${activeFilter === opt ? 'active' : ''}" data-filter="${opt}">${opt}</button>
-                `).join('');
-                ['feed-filters', 'grid-filters'].forEach(id => {
-                    const container = document.getElementById(id);
-                    container.innerHTML = html;
-                    container.querySelectorAll('.filter-pill').forEach(btn => {
-                        btn.addEventListener('click', () => {
-                            activeFilter = btn.getAttribute('data-filter');
-                            renderFilters();
-                            renderFeed();
-                            renderGrid();
-                        });
-                    });
-                });
-            }
-
-            // Build Single Post Card HTML
-            function buildPostCardHTML(post, isDetail) {
-                const hl = getHighlightById(post.highlightId);
-                const isPartner = post.author === 'คนพิเศษ';
-                const initial = isPartner ? 'พ' : 'ฉ';
-                const commentsHtml = (post.comments || []).map(c => `
-                    <div class="comment-item">
-                        <div><strong>${escapeHTML(c.author)}</strong>${escapeHTML(c.text)}</div>
+            let pool = db.posts;
+            if (reroll && pool.length > 1) pool = pool.filter(p => p.id !== lastThrowbackId);
+            const p = pool[Math.floor(Math.random() * pool.length)];
+            lastThrowbackId = p.id;
+            const src = esc(safeImageSrc((p.images || [])[0] || '', true));
+            $('throwback-slot').innerHTML = `
+                <article class="card" data-open="${esc(p.id)}" style="max-width:380px;margin:0 auto;">
+                    <div class="card-img-wrap">${src ? `<img src="${src}" alt="">` : ''}</div>
+                    <div class="card-body">
+                        <div style="font-size:12px;color:var(--red);font-weight:700;margin-bottom:4px;">${esc(fmtDate(p.date))}</div>
+                        <div class="card-caption">${esc(p.caption)}</div>
                     </div>
-                `).join('');
+                </article>`;
+            $('throwback-slot').querySelector('[data-open]').onclick = () => openDetail(p.id);
+        }
 
-                return `
-                    <article class="post-card" data-post-id="${escapeHTML(post.id)}">
-                        <div class="post-header">
-                            <div class="post-author-wrap">
-                                <div class="author-avatar ${isPartner ? 'partner' : ''}">${initial}</div>
-                                <div style="min-width:0;">
-                                    <div class="post-meta-top">
-                                        <span class="author-name">${escapeHTML(post.author)}</span>
-                                        ${hl ? `<span class="highlight-badge">${escapeHTML(hl.emoji)} ${escapeHTML(hl.title)}</span>` : ''}
-                                    </div>
-                                    <div class="post-submeta">
-                                        ${post.location ? `<span>📍 ${escapeHTML(post.location)}</span>` : `<span>${formatThaiDate(post.date)}</span>`}
-                                    </div>
-                                </div>
-                            </div>
-                            <button type="button" class="btn-icon-subtle btn-delete-post" data-id="${escapeHTML(post.id)}" title="ลบความทรงจำ">
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
-                            </button>
-                        </div>
-                        <div class="post-media" data-like-media="${escapeHTML(post.id)}">
-                            <img src="${post.image}" alt="${escapeHTML(post.caption)}" loading="lazy">
-                            <svg class="heart-burst" width="76" height="76" viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                        </div>
-                        <div class="post-actions">
-                            <div class="action-left">
-                                <button type="button" class="action-btn btn-toggle-like ${post.liked ? 'liked' : ''}" data-id="${escapeHTML(post.id)}">
-                                    <svg width="21" height="21" viewBox="0 0 24 24" fill="${post.liked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                                    <span>${post.liked ? 'โปรด' : 'ถูกใจ'}</span>
-                                </button>
-                            </div>
-                            <span class="post-date-pill">${formatThaiDate(post.date)}</span>
-                        </div>
-                        <div class="post-caption"><strong>${escapeHTML(post.author)}</strong>${escapeHTML(post.caption)}</div>
-                        <div class="comments-area">
-                            <div class="comment-list">${commentsHtml}</div>
-                            <form class="comment-form" data-comment-post="${escapeHTML(post.id)}" data-is-detail="${isDetail ? '1' : '0'}">
-                                <input type="text" class="comment-input" placeholder="เขียนโน้ตหรือคอมเมนต์..." required>
-                                <button type="submit" class="comment-submit">ส่ง</button>
-                            </form>
-                        </div>
-                    </article>
-                `;
-            }
+        function renderAvatarEl(el, name, avatarUrl) {
+            const safe = safeImageSrc(avatarUrl, false);
+            if (safe) el.innerHTML = `<img src="${esc(safe)}" alt="">`;
+            else el.textContent = (name || 'JY').trim().slice(0, 2).toUpperCase();
+        }
 
-            function bindPostCardEvents(container, isDetail) {
-                // Like buttons
-                container.querySelectorAll('.btn-toggle-like').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        toggleLike(btn.getAttribute('data-id'), isDetail);
-                    });
-                });
+        function renderProfile() {
+            $('profile-name').textContent = db.profile.name;
+            $('profile-bio').textContent = db.profile.bio || '';
+            renderAvatarEl($('profile-avatar'), db.profile.name, db.profile.avatar);
+        }
 
-                // Double-tap on photo to like
-                container.querySelectorAll('[data-like-media]').forEach(media => {
-                    let lastTap = 0;
-                    media.addEventListener('click', () => {
-                        const now = Date.now();
-                        if (now - lastTap < 300) {
-                            const id = media.getAttribute('data-like-media');
-                            const post = db.posts.find(p => p.id === id);
-                            if (post && !post.liked) {
-                                post.liked = true;
-                                saveData();
+        function renderThumbs() {
+            $('thumbs-preview').innerHTML = uploadedPhotos.map((u, i) => `
+                <div class="thumb-box">
+                    <img src="${esc(safeImageSrc(u, false))}" alt="">
+                    <button type="button" class="thumb-del" data-del="${i}">×</button>
+                </div>`).join('');
+            $('thumbs-preview').querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+                uploadedPhotos.splice(Number(b.dataset.del), 1); renderThumbs();
+            });
+        }
+
+        function compressImage(file, maxW = 900) {
+            return new Promise(resolve => {
+                const reader = new FileReader();
+                reader.onload = ev => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const scale = Math.min(1, maxW / img.width);
+                        const c = document.createElement('canvas');
+                        c.width = img.width * scale; c.height = img.height * scale;
+                        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                        resolve(c.toDataURL('image/jpeg', 0.8));
+                    };
+                    img.onerror = () => resolve('');
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // ดึงพิกัด GPS จาก EXIF ของไฟล์ JPEG (พร้อม Bounds Checking ป้องกัน SEC-07)
+        async function extractExifGps(file) {
+            if (!file || (!/jpe?g$/i.test(file.name) && file.type !== 'image/jpeg')) return null;
+            try {
+                const buf = await file.slice(0, 128 * 1024).arrayBuffer();
+                const view = new DataView(buf);
+                const len = view.byteLength;
+                const inBounds = (pos, bytes) => pos >= 0 && pos + bytes <= len;
+                if (!inBounds(0, 4) || view.getUint16(0, false) !== 0xFFD8) return null;
+
+                let offset = 2;
+                while (inBounds(offset, 4)) {
+                    const marker = view.getUint16(offset, false);
+                    offset += 2;
+                    if (marker === 0xFFDA || marker === 0xFFD9) break;
+                    const segLen = view.getUint16(offset, false);
+                    if (segLen < 2 || !inBounds(offset, segLen)) break;
+
+                    if (marker === 0xFFE1 && inBounds(offset + 2, 6)) {
+                        const isExif = view.getUint32(offset + 2, false) === 0x45786966 && view.getUint16(offset + 6, false) === 0x0000;
+                        if (isExif) {
+                            const tiff = offset + 8;
+                            if (!inBounds(tiff, 8)) return null;
+                            const le = view.getUint16(tiff, false) === 0x4949;
+                            if (view.getUint16(tiff + 2, le) !== 0x002A) return null;
+                            const ifd0 = tiff + view.getUint32(tiff + 4, le);
+                            if (!inBounds(ifd0, 2)) return null;
+
+                            const entries0 = view.getUint16(ifd0, le);
+                            let gpsIfd = 0;
+                            for (let i = 0; i < entries0; i++) {
+                                const e = ifd0 + 2 + i * 12;
+                                if (!inBounds(e, 12)) break;
+                                if (view.getUint16(e, le) === 0x8825) {
+                                    gpsIfd = tiff + view.getUint32(e + 8, le);
+                                    break;
+                                }
                             }
-                            const heart = media.querySelector('.heart-burst');
-                            if (heart) {
-                                heart.classList.remove('animate');
-                                void heart.offsetWidth;
-                                heart.classList.add('animate');
+                            if (!gpsIfd || !inBounds(gpsIfd, 2)) return null;
+
+                            const entriesG = view.getUint16(gpsIfd, le);
+                            let latRef = '', lonRef = '', latVals = null, lonVals = null;
+                            const readRat3 = off => {
+                                if (!inBounds(off, 24)) return null;
+                                const out = [];
+                                for (let k = 0; k < 3; k++) {
+                                    const num = view.getUint32(off + k * 8, le);
+                                    const den = view.getUint32(off + k * 8 + 4, le);
+                                    if (!den) return null;
+                                    out.push(num / den);
+                                }
+                                return out;
+                            };
+
+                            for (let i = 0; i < entriesG; i++) {
+                                const e = gpsIfd + 2 + i * 12;
+                                if (!inBounds(e, 12)) break;
+                                const tag = view.getUint16(e, le);
+                                if (tag === 1) latRef = String.fromCharCode(view.getUint8(e + 8));
+                                else if (tag === 3) lonRef = String.fromCharCode(view.getUint8(e + 8));
+                                else if (tag === 2) latVals = readRat3(tiff + view.getUint32(e + 8, le));
+                                else if (tag === 4) lonVals = readRat3(tiff + view.getUint32(e + 8, le));
                             }
-                            setTimeout(() => {
-                                renderFeed();
-                                renderGrid();
-                                updateSpaceStats();
-                                if (isDetail && post) openDetail(post.id);
-                            }, 550);
+
+                            if (latVals && lonVals) {
+                                let lat = latVals[0] + latVals[1] / 60 + latVals[2] / 3600;
+                                let lon = lonVals[0] + lonVals[1] / 60 + lonVals[2] / 3600;
+                                if (latRef === 'S') lat = -lat;
+                                if (lonRef === 'W') lon = -lon;
+                                if (Number.isFinite(lat) && Number.isFinite(lon)) return { lat, lon };
+                            }
                         }
-                        lastTap = now;
-                    });
-                });
-
-                // Delete buttons
-                container.querySelectorAll('.btn-delete-post').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        const id = btn.getAttribute('data-id');
-                        askConfirm('ลบความทรงจำ', 'ต้องการลบความทรงจำนี้ออกจากเครื่องใช่ไหมครับ?', () => {
-                            db.posts = db.posts.filter(p => p.id !== id);
-                            saveData();
-                            if (isDetail) closeModal('modal-detail');
-                            renderAll();
-                            showToast('ลบความทรงจำเรียบร้อยแล้ว');
-                        });
-                    });
-                });
-
-                // Add comment forms
-                container.querySelectorAll('.comment-form').forEach(form => {
-                    form.addEventListener('submit', (e) => {
-                        e.preventDefault();
-                        const postId = form.getAttribute('data-comment-post');
-                        const input = form.querySelector('.comment-input');
-                        const text = input.value.trim();
-                        if (!text) return;
-                        const post = db.posts.find(p => p.id === postId);
-                        if (!post) return;
-                        if (!Array.isArray(post.comments)) post.comments = [];
-                        post.comments.push({
-                            id: 'c_' + Date.now(),
-                            author: 'ฉัน',
-                            text
-                        });
-                        saveData();
-                        input.value = '';
-                        renderFeed();
-                        if (isDetail) openDetail(postId);
-                        showToast('เพิ่มโน้ตแล้ว');
-                    });
-                });
-            }
-
-            function toggleLike(id, isDetail) {
-                const post = db.posts.find(p => p.id === id);
-                if (!post) return;
-                post.liked = !post.liked;
-                saveData();
-                renderFeed();
-                renderGrid();
-                updateSpaceStats();
-                if (isDetail) openDetail(id);
-            }
-
-            // Render Feed
-            function renderFeed() {
-                const list = document.getElementById('feed-list');
-                const posts = getFilteredPosts(false);
-                if (!posts.length) {
-                    list.innerHTML = `<div class="empty-state"><div class="empty-icon">🌷</div><p>ยังไม่มีความทรงจำในหมวดนี้</p><p style="font-size:12px;margin-top:4px;">แตะปุ่ม + ด้านล่างเพื่อบันทึกช่วงเวลาแรกของเรา</p></div>`;
-                    return;
+                    }
+                    offset += segLen;
                 }
-                list.innerHTML = posts.map(p => buildPostCardHTML(p, false)).join('');
-                bindPostCardEvents(list, false);
+            } catch {
+                return null;
             }
+            return null;
+        }
 
-            // Render Grid
-            function renderGrid() {
-                const gallery = document.getElementById('grid-gallery');
-                const posts = getFilteredPosts(true);
-                if (!posts.length) {
-                    gallery.style.display = 'block';
-                    gallery.innerHTML = `<div class="empty-state"><div class="empty-icon">🔍</div><p>ไม่พบความทรงจำที่ค้นหา</p></div>`;
-                    return;
-                }
-                gallery.style.display = 'grid';
-                gallery.innerHTML = posts.map(post => `
-                    <button type="button" class="grid-tile" data-open-detail="${escapeHTML(post.id)}">
-                        <img src="${post.image}" alt="${escapeHTML(post.caption)}" loading="lazy">
-                        ${post.liked ? `<span class="grid-heart-badge">♥</span>` : ''}
-                    </button>
-                `).join('');
-
-                gallery.querySelectorAll('[data-open-detail]').forEach(tile => {
-                    tile.addEventListener('click', () => openDetail(tile.getAttribute('data-open-detail')));
-                });
+        async function applyGpsToLocationInput(lat, lon) {
+            const locInput = $('input-location');
+            if (!locInput) return;
+            const fallback = `${lat.toFixed(4)}, ${lon.toFixed(4)}`;
+            locInput.value = fallback;
+            if (!navigator.onLine) {
+                toast('ดึงพิกัดแล้ว (ออฟไลน์)');
+                return;
             }
-
-            function openDetail(id) {
-                const post = db.posts.find(p => p.id === id);
-                if (!post) return;
-                const container = document.getElementById('detail-content');
-                container.innerHTML = buildPostCardHTML(post, true);
-                bindPostCardEvents(container, true);
-                openModal('modal-detail');
-            }
-
-            // Render Throwback
-            function drawThrowback() {
-                const area = document.getElementById('throwback-area');
-                if (!db.posts.length) {
-                    area.innerHTML = `<div class="empty-state"><div class="empty-icon">🕰️</div><p>ยังไม่มีความทรงจำให้สุ่มย้อนดู</p></div>`;
-                    return;
-                }
-                let pool = db.posts;
-                if (pool.length > 1 && lastThrowbackId) {
-                    pool = pool.filter(p => p.id !== lastThrowbackId);
-                }
-                const picked = pool[Math.floor(Math.random() * pool.length)];
-                lastThrowbackId = picked.id;
-                area.innerHTML = buildPostCardHTML(picked, false);
-                bindPostCardEvents(area, false);
-            }
-
-            // Update Space Stats & Storage Meter
-            function updateSpaceStats() {
-                document.getElementById('stat-posts').textContent = db.posts.length;
-                document.getElementById('stat-likes').textContent = db.posts.filter(p => p.liked).length;
-                document.getElementById('stat-highlights').textContent = db.highlights.length;
-
-                const raw = localStorage.getItem(STORAGE_KEY) || '';
-                const bytes = new Blob([raw]).size;
-                const pct = Math.min(100, (bytes / MAX_STORAGE_BYTES) * 100);
-                document.getElementById('storage-fill').style.width = `${pct.toFixed(1)}%`;
-
-                let usedText = '';
-                if (bytes >= 1024 * 1024) {
-                    usedText = `ใช้ไป ${(bytes / (1024 * 1024)).toFixed(2)} MB (${pct.toFixed(1)}%)`;
+            try {
+                const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&accept-language=th`);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                const addr = data && data.address ? data.address : {};
+                const place = [addr.suburb || addr.town || addr.city_district || addr.district, addr.province || addr.state || addr.city]
+                    .filter(Boolean).join(', ');
+                if (place) {
+                    locInput.value = place;
+                    toast('ระบุสถานที่จากพิกัดแล้ว: ' + place);
                 } else {
-                    usedText = `ใช้ไป ${(bytes / 1024).toFixed(1)} KB (${pct.toFixed(1)}%)`;
+                    toast('ดึงพิกัดจากรูปแล้ว');
                 }
-                document.getElementById('storage-used-text').textContent = usedText;
+            } catch {
+                toast('ดึงพิกัดแล้ว (แปลงชื่อสถานที่ไม่สำเร็จ)');
             }
+        }
 
-            // Story Viewer
-            function openStory(highlightId) {
-                const posts = db.posts.filter(p => p.highlightId === highlightId);
-                if (!posts.length) {
-                    showToast('ยังไม่มีรูปในไฮไลต์นี้');
-                    return;
+        function renderAll() {
+            updateBellBadge();
+            renderTabs(); renderCategories(); renderHero(); renderFeed();
+            renderProfile();
+            $('throwback-mascot').innerHTML = getMascotSvg(76);
+        }
+
+        function startLandingPage(seconds = 2) {
+            const total = Math.min(2, seconds) * 1000;
+            const start = Date.now();
+            const overlay = $('landing-overlay');
+            const bar = $('landing-progress-bar');
+            const text = $('landing-countdown');
+            let timer = null;
+            const close = () => {
+                clearInterval(timer);
+                bar.style.width = '100%';
+                overlay.classList.add('hidden');
+            };
+            $('btn-skip-landing').addEventListener('click', close, { once: true });
+            timer = setInterval(() => {
+                const elapsed = Date.now() - start;
+                const pct = Math.min(100, (elapsed / total) * 100);
+                bar.style.width = pct + '%';
+                const left = Math.max(0, Math.ceil((total - elapsed) / 1000));
+                text.textContent = `กำลังเข้าสู่แอปในอีก ${left} วินาที`;
+                if (elapsed >= total) close();
+            }, 100);
+        }
+
+        function startRoamingMascot() {
+            const layer = $('roaming-mascot-layer');
+            const messages = ['สวัสดีจ้า วันนี้มีเรื่องดีๆ ไหม?', 'เหมียว~ อย่าลืมบันทึกความทรงจำนะ', 'แตะถ่ายรูปเก็บไว้กันเถอะ!', 'คิดถึงจังเลย 🐾', 'จี้อี้พร้อมเก็บเรื่องราวให้แล้ว!'];
+            const spawn = () => {
+                if (!$('landing-overlay').classList.contains('hidden')) {
+                    setTimeout(spawn, 3000); return;
                 }
-                storyPosts = posts;
-                storyIndex = 0;
-                const hl = getHighlightById(highlightId);
-                document.getElementById('story-emoji').textContent = hl ? hl.emoji : '✨';
-                document.getElementById('story-title').textContent = hl ? hl.title : 'ไฮไลต์';
-                document.getElementById('story-viewer').classList.add('open');
-                showStorySlide();
-            }
+                const cat = document.createElement('div');
+                cat.className = 'roaming-cat ' + (Math.random() > 0.5 ? 'walk-ltr' : 'walk-rtl');
+                cat.innerHTML = getMascotSvg(58);
+                cat.onclick = () => toast(messages[Math.floor(Math.random() * messages.length)]);
+                cat.addEventListener('animationend', () => {
+                    cat.remove();
+                    setTimeout(spawn, 10000 + Math.random() * 12000);
+                });
+                layer.appendChild(cat);
+            };
+            setTimeout(spawn, 6000);
+        }
 
-            function showStorySlide() {
-                clearTimeout(storyTimer);
-                const post = storyPosts[storyIndex];
-                if (!post) {
-                    closeStory();
-                    return;
+        // Bind Events
+        $('brand-home').onclick = () => switchView('view-feed');
+        $('btn-bell').onclick = () => {
+            bellSeenCount = db.posts.length;
+            try { localStorage.setItem(BELL_SEEN_KEY, String(bellSeenCount)); } catch {}
+            updateBellBadge();
+            switchView('view-throwback');
+        };
+        $('btn-reroll').onclick = () => renderThrowback(true);
+        document.querySelectorAll('.nav-item[data-view]').forEach(b => b.onclick = () => switchView(b.dataset.view));
+        document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => closeModal(b.dataset.close));
+        document.querySelectorAll('.modal-overlay').forEach(m => m.onclick = e => { if (e.target === m) m.classList.remove('open'); });
+
+        $('btn-open-add').onclick = () => {
+            uploadedPhotos = []; renderThumbs();
+            $('input-date').value = new Date().toISOString().slice(0, 10);
+            openModal('modal-add');
+        };
+        $('input-photos').onchange = async e => {
+            const remain = 5 - uploadedPhotos.length;
+            const files = Array.from(e.target.files || []).slice(0, remain);
+            let foundGps = null;
+            for (const f of files) {
+                if (!foundGps && !$('input-location').value.trim()) {
+                    const gps = await extractExifGps(f);
+                    if (gps) foundGps = gps;
                 }
-                const bar = document.getElementById('story-progress-bar');
-                bar.innerHTML = storyPosts.map((_, i) => `
-                    <div class="story-seg">
-                        <div class="story-seg-fill" style="width:${i < storyIndex ? '100%' : '0%'};transition:${i === storyIndex ? 'width 4.5s linear' : 'none'};"></div>
-                    </div>
-                `).join('');
-
-                document.getElementById('story-image').src = post.image;
-                document.getElementById('story-date').textContent = formatThaiDate(post.date);
-                document.getElementById('story-caption').innerHTML = `<strong>${escapeHTML(post.author)}:</strong> ${escapeHTML(post.caption)}`;
-
-                requestAnimationFrame(() => {
-                    const activeFill = bar.children[storyIndex]?.querySelector('.story-seg-fill');
-                    if (activeFill) activeFill.style.width = '100%';
-                });
-
-                storyTimer = setTimeout(() => {
-                    if (storyIndex < storyPosts.length - 1) {
-                        storyIndex++;
-                        showStorySlide();
-                    } else {
-                        closeStory();
-                    }
-                }, 4500);
+                const data = await compressImage(f);
+                if (data) uploadedPhotos.push(data);
             }
+            if (foundGps) await applyGpsToLocationInput(foundGps.lat, foundGps.lon);
+            renderThumbs(); e.target.value = '';
+        };
+        $('btn-gps').onclick = () => {
+            if (!navigator.geolocation) { toast('เบราว์เซอร์นี้ไม่รองรับ GPS'); return; }
+            toast('กำลังดึงตำแหน่งปัจจุบัน...');
+            navigator.geolocation.getCurrentPosition(
+                pos => applyGpsToLocationInput(pos.coords.latitude, pos.coords.longitude),
+                () => toast('ไม่สามารถเข้าถึงตำแหน่งได้'),
+                { enableHighAccuracy: false, timeout: 8000 }
+            );
+        };
+        $('form-add').onsubmit = e => {
+            e.preventDefault();
+            const tags = $('input-tags').value.split(/[\s,]+/).map(t => t.replace(/^#/, '').trim().slice(0, 30)).filter(Boolean).slice(0, 20);
+            db.posts.unshift({
+                id: 'p_' + Date.now(),
+                author: $('input-author').value,
+                category: $('input-category').value,
+                date: $('input-date').value,
+                location: $('input-location').value.trim().slice(0, 120),
+                caption: $('input-caption').value.trim().slice(0, 2000),
+                tags, liked: false, comments: [],
+                images: [...uploadedPhotos]
+            });
+            saveDB(); $('form-add').reset(); uploadedPhotos = []; renderThumbs();
+            closeModal('modal-add'); renderAll(); toast('บันทึกความทรงจำเรียบร้อย');
+        };
 
-            function closeStory() {
-                clearTimeout(storyTimer);
-                document.getElementById('story-viewer').classList.remove('open');
+        $('form-category').onsubmit = e => {
+            e.preventDefault();
+            const name = $('input-new-cat').value.trim().slice(0, 40);
+            if (name && !db.categories.includes(name)) { db.categories.push(name); saveDB(); }
+            $('form-category').reset(); closeModal('modal-category'); renderCategories();
+        };
+
+        $('mode-grid').onclick = () => {
+            gridMode = 'grid'; $('mode-grid').classList.add('active'); $('mode-timeline').classList.remove('active'); renderGridOrTimeline();
+        };
+        $('mode-timeline').onclick = () => {
+            gridMode = 'timeline'; $('mode-timeline').classList.add('active'); $('mode-grid').classList.remove('active'); renderGridOrTimeline();
+        };
+        ['search-input', 'filter-month', 'filter-loc'].forEach(id => $(id).addEventListener('input', renderGridOrTimeline));
+
+        $('btn-new-trip').onclick = () => openTripEditor(null);
+        $('form-trip').onsubmit = e => {
+            e.preventDefault();
+            const id = $('trip-edit-id').value;
+            const name = $('trip-edit-name').value.trim().slice(0, 80);
+            const postIds = Array.from($('trip-picker-list').querySelectorAll('input:checked')).map(c => c.value);
+            if (id) {
+                const t = db.trips.find(x => x.id === id);
+                if (t) { t.name = name; t.postIds = postIds; }
+            } else {
+                db.trips.unshift({ id: 't_' + Date.now(), name, postIds });
             }
+            saveDB(); closeModal('modal-trip-edit'); renderTrips(); toast('บันทึกทริปแล้ว');
+        };
 
-            // Client-Side Canvas Image Compression (max width 900px, JPEG quality 0.72)
-            function compressImageFile(file) {
-                return new Promise((resolve, reject) => {
-                    const reader = new FileReader();
-                    reader.onerror = () => reject(new Error('Read error'));
-                    reader.onload = (e) => {
-                        const img = new Image();
-                        img.onerror = () => reject(new Error('Image load error'));
-                        img.onload = () => {
-                            const maxW = 900;
-                            let w = img.width;
-                            let h = img.height;
-                            if (w > maxW) {
-                                h = Math.round((h * maxW) / w);
-                                w = maxW;
-                            }
-                            const canvas = document.createElement('canvas');
-                            canvas.width = w;
-                            canvas.height = h;
-                            const ctx = canvas.getContext('2d');
-                            ctx.drawImage(img, 0, 0, w, h);
-                            const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
-                            resolve(dataUrl);
-                        };
-                        img.src = e.target.result;
-                    };
-                    reader.readAsDataURL(file);
-                });
-            }
+        $('btn-confirm-share-card').onclick = () => shareMemoryAsCard(detailPostId, selectedShareThemeId);
 
-            // View Switching
-            function switchView(view) {
-                activeView = view;
-                document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-                document.getElementById(`view-${view}`).classList.add('active');
-                document.querySelectorAll('.nav-btn').forEach(b => {
-                    b.classList.toggle('active', b.getAttribute('data-view') === view);
-                });
-                if (view === 'throwback' && !document.getElementById('throwback-area').innerHTML.trim()) {
-                    drawThrowback();
-                }
-                if (view === 'space') updateSpaceStats();
-                window.scrollTo({ top: 0, behavior: 'instant' });
-            }
+        $('btn-edit-profile').onclick = () => {
+            draftAvatar = db.profile.avatar || '';
+            $('input-profile-name').value = db.profile.name;
+            $('input-profile-bio').value = db.profile.bio || '';
+            renderAvatarEl($('edit-avatar-preview'), db.profile.name, draftAvatar);
+            openModal('modal-profile');
+        };
+        $('input-avatar').onchange = async e => {
+            const f = (e.target.files || [])[0];
+            if (!f) return;
+            draftAvatar = await compressImage(f, 300);
+            renderAvatarEl($('edit-avatar-preview'), $('input-profile-name').value, draftAvatar);
+        };
+        $('btn-remove-avatar').onclick = () => {
+            draftAvatar = '';
+            renderAvatarEl($('edit-avatar-preview'), $('input-profile-name').value, '');
+        };
+        $('form-profile').onsubmit = e => {
+            e.preventDefault();
+            db.profile.name = $('input-profile-name').value.trim().slice(0, 60) || 'จี้อี้ (Jìyì)';
+            db.profile.bio = $('input-profile-bio').value.trim().slice(0, 160);
+            db.profile.avatar = safeImageSrc(draftAvatar, false);
+            saveDB(); renderProfile(); closeModal('modal-profile'); toast('อัปเดตโปรไฟล์แล้ว');
+        };
 
-            function renderAll() {
-                renderHighlights();
-                renderFilters();
-                renderFeed();
-                renderGrid();
-                updateSpaceStats();
-            }
+        $('btn-export').onclick = () => {
+            const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+            // VULN-06: คืนหน่วยความจำ ObjectURL หลังดาวน์โหลดเสร็จ
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Jiyi-Backup-${new Date().toISOString().slice(0,10)}.json`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        };
+        $('btn-import').onclick = () => $('input-import').click();
+        $('input-import').onchange = e => {
+            const f = (e.target.files || [])[0];
+            if (!f) return;
+            if (f.size > MAX_IMPORT_BYTES) { toast('ไฟล์มีขนาดใหญ่เกิน 5 MB'); return; }
+            const r = new FileReader();
+            r.onload = ev => {
+                try {
+                    const clean = sanitizeImportedDB(JSON.parse(ev.target.result), false);
+                    if (!clean) { toast('โครงสร้างไฟล์ไม่ถูกต้อง'); return; }
+                    db = clean; saveDB(); renderAll(); toast('กู้คืนข้อมูลสำเร็จ');
+                } catch { toast('อ่านไฟล์ JSON ไม่สำเร็จ'); }
+            };
+            r.readAsText(f); e.target.value = '';
+        };
+        $('btn-drive').onclick = () => window.open('https://drive.google.com/drive/my-drive', '_blank', 'noopener,noreferrer');
 
-            // Wire Events
-            function bindEvents() {
-                // Bottom Nav
-                document.querySelectorAll('.nav-btn').forEach(btn => {
-                    btn.addEventListener('click', () => switchView(btn.getAttribute('data-view')));
-                });
+        window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
+        $('btn-install').onclick = async () => {
+            if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; }
+            else openModal('modal-install');
+        };
 
-                // Open Add Memory modal
-                document.getElementById('btn-open-add').addEventListener('click', () => {
-                    document.getElementById('input-date').value = new Date().toISOString().slice(0, 10);
-                    openModal('modal-add');
-                });
-
-                // Close modals
-                document.querySelectorAll('[data-close]').forEach(btn => {
-                    btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close')));
-                });
-                document.querySelectorAll('.modal-overlay').forEach(ov => {
-                    ov.addEventListener('click', (e) => {
-                        if (e.target === ov) ov.classList.remove('open');
-                    });
-                });
-
-                // Confirm modal Yes button
-                document.getElementById('btn-confirm-yes').addEventListener('click', () => {
-                    closeModal('modal-confirm');
-                    if (typeof confirmCallback === 'function') {
-                        const fn = confirmCallback;
-                        confirmCallback = null;
-                        fn();
-                    }
-                });
-
-                // Photo selection & compression
-                document.getElementById('input-photo').addEventListener('change', async (e) => {
-                    const file = e.target.files && e.target.files[0];
-                    if (!file) return;
-                    const dropzone = document.getElementById('photo-dropzone');
-                    dropzone.innerHTML = `<span style="font-size:13px;color:var(--muted);">กำลังบีบอัดรูปภาพ...</span>`;
-                    try {
-                        compressedImageData = await compressImageFile(file);
-                        dropzone.innerHTML = `<img src="${compressedImageData}" alt="ตัวอย่างรูปภาพ">`;
-                    } catch (err) {
-                        compressedImageData = '';
-                        dropzone.innerHTML = `<span style="font-size:13px;color:var(--danger);">ไม่สามารถอ่านไฟล์รูปนี้ได้ กรุณาลองรูปอื่น</span>`;
-                    }
-                });
-
-                // Author toggle
-                document.querySelectorAll('.author-option').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        document.querySelectorAll('.author-option').forEach(b => b.classList.remove('selected'));
-                        btn.classList.add('selected');
-                        selectedAuthor = btn.getAttribute('data-author');
-                    });
-                });
-
-                // Save New Post
-                document.getElementById('form-add-post').addEventListener('submit', (e) => {
-                    e.preventDefault();
-                    if (!compressedImageData) {
-                        showToast('กรุณาเลือกรูปภาพก่อนบันทึกครับ');
-                        return;
-                    }
-                    const newPost = {
-                        id: 'post_' + Date.now(),
-                        author: selectedAuthor,
-                        date: document.getElementById('input-date').value,
-                        location: document.getElementById('input-location').value.trim(),
-                        caption: document.getElementById('input-caption').value.trim(),
-                        highlightId: document.getElementById('input-highlight').value || '',
-                        image: compressedImageData,
-                        liked: false,
-                        isSample: false,
-                        comments: []
-                    };
-                    db.posts.unshift(newPost);
-                    if (saveData()) {
-                        compressedImageData = '';
-                        e.target.reset();
-                        document.getElementById('photo-dropzone').innerHTML = `
-                            <span style="font-size:28px;">📷</span>
-                            <span style="font-size:13px;font-weight:600;color:var(--rose);">แตะเพื่อเลือกรูปภาพ</span>
-                            <span style="font-size:11px;color:var(--muted);">ระบบจะย่อและบีบอัดรูปอัตโนมัติ (กว้างสุด 900px)</span>
-                        `;
-                        closeModal('modal-add');
-                        renderAll();
-                        switchView('feed');
-                        showToast('บันทึกความทรงจำเรียบร้อยแล้ว ✨');
-                    } else {
-                        db.posts.shift();
-                    }
-                });
-
-                // Emoji chips in Highlight modal
-                document.querySelectorAll('.emoji-chip').forEach(chip => {
-                    chip.addEventListener('click', () => {
-                        document.getElementById('input-hl-emoji').value = chip.textContent;
-                    });
-                });
-
-                // Save New Highlight
-                document.getElementById('form-add-highlight').addEventListener('submit', (e) => {
-                    e.preventDefault();
-                    const emoji = document.getElementById('input-hl-emoji').value.trim() || '✨';
-                    const title = document.getElementById('input-hl-title').value.trim();
-                    if (!title) return;
-                    db.highlights.push({
-                        id: 'hl_' + Date.now(),
-                        emoji,
-                        title
-                    });
-                    saveData();
-                    e.target.reset();
-                    document.getElementById('input-hl-emoji').value = '✨';
-                    closeModal('modal-highlight');
-                    renderHighlights();
-                    updateSpaceStats();
-                    showToast('สร้างไฮไลต์ใหม่แล้ว');
-                });
-
-                // Live Search in Grid
-                document.getElementById('grid-search').addEventListener('input', (e) => {
-                    searchQuery = e.target.value;
-                    renderGrid();
-                });
-
-                // Throwback button
-                document.getElementById('btn-draw-throwback').addEventListener('click', drawThrowback);
-
-                // Story viewer controls
-                document.getElementById('btn-close-story').addEventListener('click', closeStory);
-                document.getElementById('story-prev').addEventListener('click', () => {
-                    if (storyIndex > 0) {
-                        storyIndex--;
-                        showStorySlide();
-                    }
-                });
-                document.getElementById('story-next').addEventListener('click', () => {
-                    if (storyIndex < storyPosts.length - 1) {
-                        storyIndex++;
-                        showStorySlide();
-                    } else {
-                        closeStory();
-                    }
-                });
-
-                // Export Backup JSON
-                document.getElementById('btn-export-backup').addEventListener('click', () => {
-                    const today = new Date().toISOString().slice(0, 10);
-                    const fileName = `Jiyi-Backup-${today}.json`;
-                    const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
-                    const url = URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    a.href = url;
-                    a.download = fileName;
-                    document.body.appendChild(a);
-                    a.click();
-                    a.remove();
-                    URL.revokeObjectURL(url);
-                    showToast(`ดาวน์โหลด ${fileName} เรียบร้อยแล้ว`);
-                });
-
-                // Import / Restore Backup JSON
-                document.getElementById('btn-trigger-restore').addEventListener('click', () => {
-                    document.getElementById('restore-file-input').click();
-                });
-                document.getElementById('restore-file-input').addEventListener('change', (e) => {
-                    const file = e.target.files && e.target.files[0];
-                    if (!file) return;
-                    const reader = new FileReader();
-                    reader.onload = (ev) => {
-                        try {
-                            const parsed = JSON.parse(ev.target.result);
-                            if (!parsed || !Array.isArray(parsed.posts) || !Array.isArray(parsed.highlights)) {
-                                showToast('รูปแบบไฟล์สำรองไม่ถูกต้อง');
-                                return;
-                            }
-                            askConfirm('กู้คืนข้อมูล', `พบความทรงจำ ${parsed.posts.length} รายการ ต้องการนำมากู้คืนแทนที่ข้อมูลเดิมใช่ไหมครับ?`, () => {
-                                db = parsed;
-                                saveData();
-                                renderAll();
-                                showToast('กู้คืนความทรงจำสำเร็จแล้ว ✨');
-                            });
-                        } catch (err) {
-                            showToast('ไม่สามารถอ่านไฟล์ .json นี้ได้');
-                        }
-                    };
-                    reader.readAsText(file);
-                    e.target.value = '';
-                });
-
-                // Clear Sample Data
-                document.getElementById('btn-clear-samples').addEventListener('click', () => {
-                    const count = db.posts.filter(p => p.isSample).length;
-                    if (!count) {
-                        showToast('ไม่มีข้อมูลตัวอย่างเหลืออยู่แล้ว');
-                        return;
-                    }
-                    askConfirm('ลบข้อมูลตัวอย่าง', `ต้องการลบความทรงจำตัวอย่าง ${count} รายการใช่ไหมครับ?`, () => {
-                        db.posts = db.posts.filter(p => !p.isSample);
-                        saveData();
-                        renderAll();
-                        showToast('ลบข้อมูลตัวอย่างเรียบร้อยแล้ว');
-                    });
-                });
-
-                // Reset All Data
-                document.getElementById('btn-reset-all').addEventListener('click', () => {
-                    askConfirm('รีเซ็ตข้อมูลทั้งหมด', 'ข้อมูลความทรงจำและไฮไลต์ทั้งหมดในเครื่องนี้จะถูกลบถาวร ต้องการดำเนินการต่อใช่ไหมครับ?', () => {
-                        db = { highlights: [], posts: [] };
-                        saveData();
-                        renderAll();
-                        showToast('รีเซ็ตข้อมูลทั้งหมดเรียบร้อยแล้ว');
-                    });
-                });
-            }
-
-            // Initialize App
-            setupPWA();
-            bindEvents();
+        // Init
+        $('landing-mascot-slot').innerHTML = getMascotSvg(84);
+        $('loading-mascot-slot').innerHTML = getMascotSvg(84);
+        try {
             renderAll();
-        })();
+        } catch (err) {
+            console.error(err);
+        } finally {
+            hideLoading(0);
+        }
+        startLandingPage(2);
+        startRoamingMascot();
+    })();
     </script>
 </body>
 </html>
