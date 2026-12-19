@@ -732,7 +732,7 @@
             <div class="panel" id="panel-install-space">
                 <button type="button" id="btn-install-space" class="btn btn-soft btn-block">📲 คู่มือติดตั้งแอปลงหน้าจอโฮม (PWA)</button>
             </div>
-            <p id="app-version" style="text-align:center;font-size:11px;color:var(--text-muted);padding:4px 0 12px;">JIYI v1.0.4</p>
+            <p id="app-version" style="text-align:center;font-size:11px;color:var(--text-muted);padding:4px 0 12px;">JIYI v1.0.5</p>
         </section>
 
         <!-- Bottom Navigation -->
@@ -768,7 +768,7 @@
     <div id="modal-add" class="modal-overlay">
         <div class="modal-sheet">
             <div class="modal-head">
-                <h3>✨ บันทึกความทรงจำใหม่</h3>
+                <h3 id="post-form-heading">✨ บันทึกความทรงจำใหม่</h3>
                 <button type="button" class="modal-close" data-close="modal-add">✕</button>
             </div>
             <form id="form-add">
@@ -811,7 +811,7 @@
                     <label>แฮชแท็ก (คั่นด้วยเว้นวรรค เช่น ทะเล คาเฟ่)</label>
                     <input type="text" id="input-tags" class="input" maxlength="200" placeholder="ทะเล คาเฟ่ วันหยุด">
                 </div>
-                <button type="submit" class="btn btn-primary btn-block">บันทึกความทรงจำ</button>
+                <button type="submit" id="btn-save-post" class="btn btn-primary btn-block">บันทึกความทรงจำ</button>
             </form>
         </div>
     </div>
@@ -1588,6 +1588,7 @@
         let activeCat = 'ทั้งหมด';
         let gridMode = 'grid';
         let uploadedPhotos = [];
+        let editingPostId = null;
         let activeDetailId = null;
         let activeCarouselIdx = 0;
         let shareTargetPostId = null;
@@ -2102,6 +2103,7 @@
 
                 <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;">
                     <button type="button" id="btn-detail-like" class="btn btn-soft btn-sm">${post.liked ? '❤️ ถูกใจแล้ว' : '🤍 ถูกใจ'}</button>
+                    <button type="button" id="btn-detail-edit" class="btn btn-soft btn-sm">✏️ แก้ไข</button>
                     <button type="button" id="btn-detail-share" class="btn btn-primary btn-sm">🎨 แชร์การ์ด</button>
                     <button type="button" id="btn-detail-archive" class="btn btn-soft btn-sm">${post.archived ? '📤 นำออกจากคลัง' : '📦 เก็บเข้าคลัง'}</button>
                     <button type="button" id="btn-detail-del" class="btn btn-danger btn-sm">🗑️ ลบ</button>
@@ -2149,6 +2151,10 @@
                 await safeSaveDB();
                 renderDetailBody();
                 renderAll();
+            };
+            document.getElementById('btn-detail-edit').onclick = () => {
+                closeModal('modal-detail');
+                openPostEditor(post);
             };
             document.getElementById('btn-detail-share').onclick = () => openShareThemeModal(post.id);
             document.getElementById('btn-detail-archive').onclick = async () => {
@@ -2835,7 +2841,11 @@
            ========================================================= */
         document.addEventListener('click', async (e) => {
             const closeBtn = e.target.closest('[data-close]');
-            if (closeBtn) { closeModal(closeBtn.dataset.close); return; }
+            if (closeBtn) {
+                closeModal(closeBtn.dataset.close);
+                if (closeBtn.dataset.close === 'modal-add') editingPostId = null;
+                return;
+            }
 
             const navBtn = e.target.closest('.nav-item[data-view]');
             if (navBtn) { switchView(navBtn.dataset.view); return; }
@@ -2901,12 +2911,36 @@
         }
 
         document.getElementById('btn-open-add').onclick = () => {
+            editingPostId = null;
             uploadedPhotos = [];
             renderThumbs();
             document.getElementById('form-add').reset();
+            document.getElementById('post-form-heading').textContent = '✨ บันทึกความทรงจำใหม่';
+            document.getElementById('btn-save-post').textContent = 'บันทึกความทรงจำ';
             document.getElementById('input-date').value = todayIso(0);
             openModal('modal-add');
         };
+
+        function openPostEditor(post) {
+            editingPostId = post.id;
+            uploadedPhotos = (post.images || []).map(safeImageSrc).filter(Boolean).slice(0, 5);
+            document.getElementById('form-add').reset();
+            renderCategories();
+            document.getElementById('post-form-heading').textContent = '✏️ แก้ไขความทรงจำ';
+            document.getElementById('btn-save-post').textContent = 'บันทึกการแก้ไข';
+            document.getElementById('input-caption').value = post.caption || '';
+            document.getElementById('input-date').value = post.date || todayIso(0);
+            document.getElementById('input-author').value = ALLOWED_AUTHORS.has(post.author) ? post.author : 'ฉัน';
+            const categorySelect = document.getElementById('input-category');
+            if (post.category && !Array.from(categorySelect.options).some(option => option.value === post.category)) {
+                categorySelect.add(new Option(post.category, post.category));
+            }
+            categorySelect.value = post.category || db.categories[0];
+            document.getElementById('input-location').value = post.location || '';
+            document.getElementById('input-tags').value = (post.tags || []).join(' ');
+            renderThumbs();
+            openModal('modal-add');
+        }
 
         document.getElementById('input-photos').onchange = async (e) => {
             const files = Array.from(e.target.files || []);
@@ -2940,25 +2974,43 @@
 
         document.getElementById('form-add').onsubmit = async (e) => {
             e.preventDefault();
+            const editingPost = editingPostId ? db.posts.find(post => post.id === editingPostId) : null;
+            if (editingPostId && !editingPost) {
+                toast('ไม่พบความทรงจำที่ต้องการแก้ไข');
+                return;
+            }
             const caption = document.getElementById('input-caption').value.trim().slice(0, 2000);
             if (!caption) return;
             const tags = document.getElementById('input-tags').value
                 .split(/[\s,]+/).map(t => t.replace(/^#+/, '').trim().slice(0, 30)).filter(Boolean).slice(0, 20);
-            db.posts.unshift({
-                id: `p_${Date.now()}`,
+            const values = {
                 author: ALLOWED_AUTHORS.has(document.getElementById('input-author').value) ? document.getElementById('input-author').value : 'ฉัน',
                 category: document.getElementById('input-category').value || db.categories[0],
                 date: document.getElementById('input-date').value || todayIso(0),
                 location: document.getElementById('input-location').value.trim().slice(0, 120),
                 caption, tags,
-                liked: false, archived: false,
-                images: uploadedPhotos.slice(0, 5),
-                comments: []
-            });
+                images: uploadedPhotos.slice(0, 5)
+            };
+            if (editingPost) {
+                Object.assign(editingPost, values);
+            } else {
+                db.posts.unshift({
+                    id: `p_${Date.now()}`,
+                    ...values,
+                    liked: false, archived: false,
+                    comments: []
+                });
+            }
             await safeSaveDB();
             closeModal('modal-add');
             renderAll();
-            toast('บันทึกความทรงจำเรียบร้อย ✨');
+            if (editingPost) {
+                activeDetailId = editingPost.id;
+                renderDetailBody();
+                openModal('modal-detail');
+            }
+            editingPostId = null;
+            toast(editingPost ? 'บันทึกการแก้ไขเรียบร้อย ✨' : 'บันทึกความทรงจำเรียบร้อย ✨');
         };
 
         document.getElementById('form-category').onsubmit = async (e) => {

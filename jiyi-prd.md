@@ -3,7 +3,8 @@
 ## 1. Product overview
 
 **Product:** JIYI (จี้อี้)  
-**Current version:** v1.0.4  
+**Current version:** v1.0.5
+
 **Product type:** Thai-language, mobile-first Progressive Web App (PWA) for keeping personal and shared memories.
 
 JIYI lets people collect photos and stories, organize them by date, category, location, tags, trips, and diaries, and revisit or share selected memories. The app is designed to work offline after its assets have been cached and stores user content locally in the browser.
@@ -47,7 +48,7 @@ Photos and meaningful moments are often scattered across devices and services, m
 
 ### FR-1: Memory management
 
-- Users can create, view, edit, archive, restore, and delete memory entries.
+- Users can create, view, edit, archive, restore, and delete memory entries, including editing their details and adding or removing images.
 - A memory supports a caption (up to 2,000 characters), date, author, category, location, tags, and up to five JPEG, PNG, WebP, or GIF images of up to 15 MB each.
 - Location can be entered manually, derived from image EXIF where available, or looked up using device GPS with user permission.
 - Memory details support likes and text diary entries/comments.
@@ -119,7 +120,7 @@ Photos and meaningful moments are often scattered across devices and services, m
 
 ## 9. Current release and known limitations
 
-As of **v1.0.4**, JIYI includes memory capture and browsing, search and filters, categories, trips, diary books, anniversary/throwback views, card sharing, profile settings, optional PIN/data encryption, JSON backup/restore, PWA metadata, offline caching, and an in-app version label.
+As of **v1.0.5**, JIYI includes memory capture and browsing, memory editing, search and filters, categories, trips, diary books, anniversary/throwback views, card sharing, profile settings, optional PIN/data encryption, JSON backup/restore, PWA metadata, offline caching, and an in-app version label.
 
 - Data is tied to the browser/device unless the user exports and moves a backup.
 - Clearing browser data, device loss, or storage eviction can remove unbacked-up content.
