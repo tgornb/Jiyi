@@ -6,6 +6,8 @@ const { describe, it } = require('node:test');
 const root = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
+const serviceWorker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+const releaseNotes = fs.readFileSync(path.join(root, 'RELEASE_NOTES.md'), 'utf8');
 
 describe('PWA installability prerequisites', () => {
     it('links the page to its root manifest', () => {
@@ -38,8 +40,16 @@ describe('PWA installability prerequisites', () => {
 
     it('registers a service worker and caches the install icons', () => {
         assert.match(html, /navigator\.serviceWorker\.register\(['"]\.\/sw\.js['"]\)/);
-        const serviceWorker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
         assert.match(serviceWorker, /['"]\.\/icon-192\.png['"]/);
         assert.match(serviceWorker, /['"]\.\/icon-512\.png['"]/);
+    });
+
+    it('keeps the displayed version, service worker cache, and release notes in sync', () => {
+        const displayedVersion = html.match(/id="app-version"[^>]*>JIYI v(\d+\.\d+\.\d+)</)?.[1];
+        const cacheVersion = serviceWorker.match(/jiyi-cache-v(\d+\.\d+\.\d+)/)?.[1];
+
+        assert.ok(displayedVersion, 'app must display its version');
+        assert.equal(cacheVersion, displayedVersion);
+        assert.ok(releaseNotes.includes(`## [v${displayedVersion}]`));
     });
 });
