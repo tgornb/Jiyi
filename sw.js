@@ -1,6 +1,6 @@
 // ปรับเลขเวอร์ชันนี้ทุกครั้งที่อัปเดตไฟล์เพื่อให้แจ้งเตือนผู้ใช้
-const CACHE_NAME = 'jiyi-cache-v1.0.2';
-const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
+const CACHE_NAME = 'jiyi-cache-v1.0.3';
+const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
     event.waitUntil(
